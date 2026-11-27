@@ -12666,7 +12666,11 @@ PrefabInstance:
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: weaponSlot1
       value: 
-      objectReference: {fileID: 11400000, guid: c1adbc8a45044681b66e2a24c5e72d37, type: 2}
+      objectReference: {fileID: 11400000, guid: 3a9de628f2b143cf8d7d9dfe39017bb3, type: 2}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: weaponSlot2
+      value: 
+      objectReference: {fileID: 11400000, guid: 64db0896d9ce4c41a9a9e91736c0cf26, type: 2}
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: keyItems.Array.size
       value: 5
