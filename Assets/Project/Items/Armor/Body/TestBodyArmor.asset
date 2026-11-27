@@ -13,10 +13,9 @@ MonoBehaviour:
   m_Name: TestBodyArmor
   m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Inventory.Items.ArmorData
   itemName: "\u0422\u0435\u0441\u0442\u043E\u0432\u0430\u044F \u0431\u0440\u043E\u043D\u044F \u043D\u0430 \u0442\u0435\u043B\u043E"
-  description: "\u041F\u0440\u0438 \u044D\u043A\u0438\u043F\u0438\u0440\u043E\u0432\u043A\u0435: +20 \u043C\u0430\u043A\u0441. \u041E\u0417."
+  description: "Tints the player cyan while equipped. Uses the item effect system."
   icon: {fileID: 0}
-  statModifiers:
-  - statType: 0
-    value: 20
-  itemEffects: []
+  statModifiers: []
+  itemEffects:
+  - {fileID: 11400000, guid: 19cbbe7917cf4d5d92cde4b865aee482, type: 2}
   armorType: 1

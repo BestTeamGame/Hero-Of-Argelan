@@ -9,7 +9,7 @@ namespace Project.Scripts.Items.Weapons.Melee
         menuName = "Project/Weapons/Melee/Test Melee Weapon",
         fileName = "TestMeleeWeapon"
     )]
-    public sealed class TestMeleeWeaponData : MeleeWeaponData
+    public class TestMeleeWeaponData : MeleeWeaponData
     {
         [SerializeField, Min(0f)]
         private float radius = 0.6f;
@@ -61,7 +61,14 @@ namespace Project.Scripts.Items.Weapons.Melee
 
                 enemy.TakeDamage(damage);
                 context.Player.CombatEvents.RaiseDamageDealt(damage);
+                OnEnemyHit(enemy, context);
             }
+        }
+
+        protected virtual void OnEnemyHit(
+            Enemy enemy,
+            WeaponAttackContext context)
+        {
         }
     }
 }

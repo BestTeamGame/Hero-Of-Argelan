@@ -11544,6 +11544,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 593010225}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1577247636
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1577247638}
+  - component: {fileID: 1577247637}
+  m_Layer: 0
+  m_Name: PlayerDamageTest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1577247637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577247636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d4c2954df124329a8f56806fc163c71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Testing.PlayerDamageTest
+  target: {fileID: 1918624997}
+  damage: 10
+--- !u!4 &1577247638
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577247636}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.89453, y: 12.62881, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1577609684
 GameObject:
   m_ObjectHideFlags: 0
@@ -12614,6 +12660,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: bodyArmor
+      value: 
+      objectReference: {fileID: 11400000, guid: c4533e93168d4caeaf574ff2f2d9c9be, type: 2}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: weaponSlot1
+      value: 
+      objectReference: {fileID: 11400000, guid: c1adbc8a45044681b66e2a24c5e72d37, type: 2}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: keyItems.Array.size
       value: 5
       objectReference: {fileID: 0}
@@ -13230,6 +13284,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1918624997 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6283260111716916940, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+  m_PrefabInstance: {fileID: 1842846673}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1557bba0b37e44c0bb5a52e43bf57c17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.PlayerScripts.PlayerHealth
 --- !u!1 &1942718801
 GameObject:
   m_ObjectHideFlags: 0
@@ -14534,3 +14599,4 @@ SceneRoots:
   - {fileID: 981602272}
   - {fileID: 1435402608}
   - {fileID: 1842846673}
+  - {fileID: 1577247638}
