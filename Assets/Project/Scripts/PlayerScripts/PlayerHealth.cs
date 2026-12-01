@@ -88,6 +88,14 @@ namespace Project.Scripts.PlayerScripts
             return true;
         }
 
+        public bool TrySpendHealth(float amount)
+        {
+            if (isDead || amount <= 0f || currentHealth <= amount)
+                return false;
+
+            return TakeDamage(amount);
+        }
+
         public bool Heal(float amount)
         {
             if (isDead || amount <= 0f)

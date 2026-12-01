@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6def0a30a9784510905e559c36a88950, type: 3}
+  m_Name: AssassinsCrossbow
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Items.Weapons.Ranged.AssassinsCrossbowWeaponData
+  itemName: "\u0410\u0440\u0431\u0430\u043B\u0435\u0442 \u0430\u0441\u0441\u0430\u0441\u0438\u043D\u0430"
+  description: "\u0414\u0435\u043B\u0430\u0435\u0442 \u0434\u0432\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u044B\u0445 \u0432\u044B\u0441\u0442\u0440\u0435\u043B\u0430, \u0437\u0430\u0442\u0435\u043C \u0434\u043E\u043B\u0433\u043E \u043F\u0435\u0440\u0435\u0437\u0430\u0440\u044F\u0436\u0430\u0435\u0442\u0441\u044F. \u041E\u0434\u0438\u043D \u0437\u0430\u043B\u043F \u0440\u0430\u0441\u0445\u043E\u0434\u0443\u0435\u0442 \u0434\u0432\u0435 \u0441\u0442\u0440\u0435\u043B\u044B."
+  icon: {fileID: 21300000, guid: 33f120979d265f748a049381b4c63d7e, type: 3}
+  statModifiers: []
+  itemEffects: []
+  baseDamage: 25
+  attackCooldown: 3
+  attackAnimationTrigger: BowAttack
+  arrowCost: 2
+  projectilePrefab: {fileID: 2456106193020761419, guid: 0a120093bdcd46846813b286a93272c6, type: 3}
+  projectileSpeed: 12
+  secondArrowDelay: 0.1
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 128
