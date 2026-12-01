@@ -26,8 +26,13 @@ namespace Project.Scripts.PlayerScripts
         private Animator animator;
 
         private WeaponData pendingWeapon;
+        private WeaponData attackAnimationWeapon;
+        private IAlternativeAttackWeapon pendingAlternateAttack;
         private WeaponAttackContext pendingAttackContext;
         private bool hasPendingAttack;
+        private bool isAttackAnimationPlaying;
+        private bool attackAnimationObserved;
+        private int attackAnimationWeaponSlot;
 
         private float weapon1NextAttackTime;
         private float weapon2NextAttackTime;
@@ -70,7 +75,8 @@ namespace Project.Scripts.PlayerScripts
         {
             return TryAttack(
                 Weapon1,
-                ref weapon1NextAttackTime
+                ref weapon1NextAttackTime,
+                1
             );
         }
 
@@ -78,15 +84,17 @@ namespace Project.Scripts.PlayerScripts
         {
             return TryAttack(
                 Weapon2,
-                ref weapon2NextAttackTime
+                ref weapon2NextAttackTime,
+                2
             );
         }
 
         private bool TryAttack(
             WeaponData weapon,
-            ref float nextAttackTime)
+            ref float nextAttackTime,
+            int weaponSlot)
         {
-            if (hasPendingAttack)
+            if (hasPendingAttack || isAttackAnimationPlaying)
                 return false;
 
             if (health.IsDead)
@@ -95,14 +103,29 @@ namespace Project.Scripts.PlayerScripts
             if (!weapon)
                 return false;
 
-            if (Time.time < nextAttackTime)
+            bool cooldownReady = Time.time >= nextAttackTime;
+            IAlternativeAttackWeapon alternateAttack =
+                weapon as IAlternativeAttackWeapon;
+            bool weaponCanUse = weapon.CanUse(context);
+            bool useAlternateAttack = alternateAttack != null &&
+                (!cooldownReady || !weaponCanUse);
+
+            if (!useAlternateAttack && !cooldownReady)
                 return false;
 
-            if (!weapon.CanUse(context))
+            if (useAlternateAttack)
+            {
+                if (alternateAttack == null ||
+                    !alternateAttack.CanUseAlternateAttack(context) ||
+                    !alternateAttack.TryConsumeAlternateResources(context))
+                {
+                    return false;
+                }
+            }
+            else if (!weaponCanUse || !weapon.TryConsumeResources(context))
+            {
                 return false;
-
-            if (!weapon.TryConsumeResources(context))
-                return false;
+            }
 
             float damage =
                 CalculateDamage(weapon);
@@ -118,21 +141,30 @@ namespace Project.Scripts.PlayerScripts
                     damage
                 );
 
-            if (HasAttackAnimation(weapon.AttackAnimationTrigger))
+            if (!useAlternateAttack &&
+                HasAttackAnimation(weapon.AttackAnimationTrigger))
             {
                 pendingWeapon = weapon;
+                pendingAlternateAttack = useAlternateAttack
+                    ? alternateAttack
+                    : null;
                 pendingAttackContext = attackContext;
                 hasPendingAttack = true;
+                isAttackAnimationPlaying = true;
+                attackAnimationObserved = false;
+                attackAnimationWeapon = weapon;
+                attackAnimationWeaponSlot = weaponSlot;
                 animator.SetTrigger(weapon.AttackAnimationTrigger);
             }
             else
             {
-                weapon.Attack(attackContext);
+                PerformAttack(weapon, alternateAttack, useAlternateAttack,
+                    attackContext);
                 combatEvents.RaiseAttackPerformed();
             }
 
-            nextAttackTime =
-                GetNextAttackTime(weapon);
+            if (!useAlternateAttack && !isAttackAnimationPlaying)
+                nextAttackTime = GetNextAttackTime(weapon);
 
             return true;
         }
@@ -147,22 +179,100 @@ namespace Project.Scripts.PlayerScripts
             PerformPendingAttack();
         }
 
+        public void AttackAnimationFinished()
+        {
+            FinishAttackAnimation();
+        }
+
+        private void Update()
+        {
+            if (!isAttackAnimationPlaying || !animator)
+                return;
+
+            AnimatorStateInfo currentState =
+                animator.GetCurrentAnimatorStateInfo(0);
+            bool currentIsAttack = currentState.IsTag("Attack");
+            bool nextIsAttack = animator.IsInTransition(0) &&
+                animator.GetNextAnimatorStateInfo(0).IsTag("Attack");
+
+            attackAnimationObserved |= currentIsAttack || nextIsAttack;
+            if (!attackAnimationObserved)
+                return;
+
+            if (animator.IsInTransition(0))
+            {
+                if (!nextIsAttack)
+                    FinishAttackAnimation();
+
+                return;
+            }
+
+            if (!currentIsAttack)
+                FinishAttackAnimation();
+        }
+
+        private void FinishAttackAnimation()
+        {
+            if (!isAttackAnimationPlaying)
+                return;
+
+            isAttackAnimationPlaying = false;
+            attackAnimationObserved = false;
+
+            if (hasPendingAttack)
+            {
+                hasPendingAttack = false;
+                pendingWeapon = null;
+                pendingAlternateAttack = null;
+            }
+
+            WeaponData finishedWeapon = attackAnimationWeapon;
+            attackAnimationWeapon = null;
+
+            if (!finishedWeapon)
+                return;
+
+            float nextAttackTime = GetNextAttackTime(finishedWeapon);
+            if (attackAnimationWeaponSlot == 1)
+                weapon1NextAttackTime = nextAttackTime;
+            else if (attackAnimationWeaponSlot == 2)
+                weapon2NextAttackTime = nextAttackTime;
+        }
+
         private void PerformPendingAttack()
         {
             if (!hasPendingAttack)
                 return;
 
             WeaponData weapon = pendingWeapon;
+            IAlternativeAttackWeapon alternateAttack = pendingAlternateAttack;
             WeaponAttackContext attackContext = pendingAttackContext;
 
             hasPendingAttack = false;
             pendingWeapon = null;
+            pendingAlternateAttack = null;
 
             if (health.IsDead || !weapon)
                 return;
 
-            weapon.Attack(attackContext);
+            PerformAttack(
+                weapon,
+                alternateAttack,
+                alternateAttack != null,
+                attackContext);
             combatEvents.RaiseAttackPerformed();
+        }
+
+        private static void PerformAttack(
+            WeaponData weapon,
+            IAlternativeAttackWeapon alternateAttack,
+            bool useAlternateAttack,
+            WeaponAttackContext attackContext)
+        {
+            if (useAlternateAttack)
+                alternateAttack.AttackAlternate(attackContext);
+            else
+                weapon.Attack(attackContext);
         }
 
         private bool HasAttackAnimation(string triggerName)

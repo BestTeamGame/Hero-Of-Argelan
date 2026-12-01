@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52d80309b72c42d28fca10779a474d62, type: 3}
   m_Name: TestEquipmentTintEffect
   m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Items.Effects.TestEquipmentTintEffect
-  effectName: Test Equipment Tint
-  description: Tints the player cyan while this armor is equipped.
+  effectName: "\u0422\u0435\u0441\u0442\u043E\u0432\u044B\u0439 \u044D\u0444\u0444\u0435\u043A\u0442 \u043E\u043A\u0440\u0430\u0441\u043A\u0438"
+  description: "\u041E\u043A\u0440\u0430\u0448\u0438\u0432\u0430\u0435\u0442 \u0438\u0433\u0440\u043E\u043A\u0430 \u043F\u0440\u0438 \u044D\u043A\u0438\u043F\u0438\u0440\u043E\u0432\u043A\u0435."
   tint: {r: 0, g: 1, b: 1, a: 1}
