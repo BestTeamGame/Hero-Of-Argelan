@@ -1,0 +1,2912 @@
+fileFormatVersion: 2
+guid: 4ed170bc1316a8b42b8a547aebde0c80
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3736445129901589777
+    second: Pixel_Magic_Effects_Animations_0
+  - first:
+      213: 3700295055234724050
+    second: Pixel_Magic_Effects_Animations_1
+  - first:
+      213: -4322048672272282245
+    second: Pixel_Magic_Effects_Animations_2
+  - first:
+      213: 5431899713782821876
+    second: Pixel_Magic_Effects_Animations_3
+  - first:
+      213: -6429767638910621545
+    second: Pixel_Magic_Effects_Animations_4
+  - first:
+      213: 8277143582716566192
+    second: Pixel_Magic_Effects_Animations_5
+  - first:
+      213: -4230147162518746275
+    second: Pixel_Magic_Effects_Animations_6
+  - first:
+      213: 4239793339854294084
+    second: Pixel_Magic_Effects_Animations_7
+  - first:
+      213: 737951007783007583
+    second: Pixel_Magic_Effects_Animations_8
+  - first:
+      213: 8931809034904469955
+    second: Pixel_Magic_Effects_Animations_9
+  - first:
+      213: 6456939199874765704
+    second: Pixel_Magic_Effects_Animations_10
+  - first:
+      213: -7139314887455340121
+    second: Pixel_Magic_Effects_Animations_11
+  - first:
+      213: 1319996647232008965
+    second: Pixel_Magic_Effects_Animations_12
+  - first:
+      213: -2768685463969051569
+    second: Pixel_Magic_Effects_Animations_13
+  - first:
+      213: 3714597161643616057
+    second: Pixel_Magic_Effects_Animations_14
+  - first:
+      213: 5497457836874087445
+    second: Pixel_Magic_Effects_Animations_15
+  - first:
+      213: 6160629640497939047
+    second: Pixel_Magic_Effects_Animations_16
+  - first:
+      213: -8774717452967268428
+    second: Pixel_Magic_Effects_Animations_17
+  - first:
+      213: -5001721899646440270
+    second: Pixel_Magic_Effects_Animations_18
+  - first:
+      213: -4262746001524390697
+    second: Pixel_Magic_Effects_Animations_19
+  - first:
+      213: 5050729485601990544
+    second: Pixel_Magic_Effects_Animations_20
+  - first:
+      213: 3579422762811329010
+    second: Pixel_Magic_Effects_Animations_21
+  - first:
+      213: 6024302565091797211
+    second: Pixel_Magic_Effects_Animations_22
+  - first:
+      213: -1550525643273850645
+    second: Pixel_Magic_Effects_Animations_23
+  - first:
+      213: -5313297352970778565
+    second: Pixel_Magic_Effects_Animations_24
+  - first:
+      213: 1698051190314842655
+    second: Pixel_Magic_Effects_Animations_25
+  - first:
+      213: -2553894721691814504
+    second: Pixel_Magic_Effects_Animations_26
+  - first:
+      213: -4372745071880373848
+    second: Pixel_Magic_Effects_Animations_27
+  - first:
+      213: -8221743300123854743
+    second: Pixel_Magic_Effects_Animations_28
+  - first:
+      213: 856904136689563730
+    second: Pixel_Magic_Effects_Animations_29
+  - first:
+      213: -3254935513167985483
+    second: Pixel_Magic_Effects_Animations_30
+  - first:
+      213: -2081940809298292030
+    second: Pixel_Magic_Effects_Animations_31
+  - first:
+      213: 1961198983521421315
+    second: Pixel_Magic_Effects_Animations_32
+  - first:
+      213: 3297961199744945477
+    second: Pixel_Magic_Effects_Animations_33
+  - first:
+      213: -5122532648230309182
+    second: Pixel_Magic_Effects_Animations_34
+  - first:
+      213: 4599996596450694967
+    second: Pixel_Magic_Effects_Animations_35
+  - first:
+      213: 2269886189206694537
+    second: Pixel_Magic_Effects_Animations_36
+  - first:
+      213: -6870061169587096168
+    second: Pixel_Magic_Effects_Animations_37
+  - first:
+      213: -2876949254613928924
+    second: Pixel_Magic_Effects_Animations_38
+  - first:
+      213: -5164419277434883191
+    second: Pixel_Magic_Effects_Animations_39
+  - first:
+      213: -3162685554829171350
+    second: Pixel_Magic_Effects_Animations_40
+  - first:
+      213: -1484683955063580432
+    second: Pixel_Magic_Effects_Animations_41
+  - first:
+      213: -5451947416143988606
+    second: Pixel_Magic_Effects_Animations_42
+  - first:
+      213: -1508620426634575216
+    second: Pixel_Magic_Effects_Animations_43
+  - first:
+      213: 3398456958876376324
+    second: Pixel_Magic_Effects_Animations_44
+  - first:
+      213: -625253841439070847
+    second: Pixel_Magic_Effects_Animations_45
+  - first:
+      213: -2429728138275211365
+    second: Pixel_Magic_Effects_Animations_46
+  - first:
+      213: 4599963368578086522
+    second: Pixel_Magic_Effects_Animations_47
+  - first:
+      213: 4217195322787753264
+    second: Pixel_Magic_Effects_Animations_48
+  - first:
+      213: -3167949753018485598
+    second: Pixel_Magic_Effects_Animations_49
+  - first:
+      213: 6428146808816396662
+    second: Pixel_Magic_Effects_Animations_50
+  - first:
+      213: 1359004985773166713
+    second: Pixel_Magic_Effects_Animations_51
+  - first:
+      213: 4220317621974698600
+    second: Pixel_Magic_Effects_Animations_52
+  - first:
+      213: 7039196902920365786
+    second: Pixel_Magic_Effects_Animations_53
+  - first:
+      213: -3373420224470583619
+    second: Pixel_Magic_Effects_Animations_54
+  - first:
+      213: -668955234125969717
+    second: Pixel_Magic_Effects_Animations_55
+  - first:
+      213: -139831187166694390
+    second: Pixel_Magic_Effects_Animations_56
+  - first:
+      213: 2726078605528944667
+    second: Pixel_Magic_Effects_Animations_57
+  - first:
+      213: -1440468864425942955
+    second: Pixel_Magic_Effects_Animations_58
+  - first:
+      213: 5028383555356632669
+    second: Pixel_Magic_Effects_Animations_59
+  - first:
+      213: 6739536993676137479
+    second: Pixel_Magic_Effects_Animations_60
+  - first:
+      213: -4400922930974488407
+    second: Pixel_Magic_Effects_Animations_61
+  - first:
+      213: 5773781764710632132
+    second: Pixel_Magic_Effects_Animations_62
+  - first:
+      213: -2275280125324111844
+    second: Pixel_Magic_Effects_Animations_63
+  - first:
+      213: -1984725684632600179
+    second: Pixel_Magic_Effects_Animations_64
+  - first:
+      213: 6809564411189295207
+    second: Pixel_Magic_Effects_Animations_65
+  - first:
+      213: 7795602964852245671
+    second: Pixel_Magic_Effects_Animations_66
+  - first:
+      213: 4133198600766260423
+    second: Pixel_Magic_Effects_Animations_67
+  - first:
+      213: -1126876030100402194
+    second: Pixel_Magic_Effects_Animations_68
+  - first:
+      213: -576564765529903982
+    second: Pixel_Magic_Effects_Animations_69
+  - first:
+      213: -8041913465779523266
+    second: Pixel_Magic_Effects_Animations_70
+  - first:
+      213: 1133351768932795552
+    second: Pixel_Magic_Effects_Animations_71
+  - first:
+      213: -1478937882453440049
+    second: Pixel_Magic_Effects_Animations_72
+  - first:
+      213: -6652422825882256297
+    second: Pixel_Magic_Effects_Animations_73
+  - first:
+      213: 7417321605440697428
+    second: Pixel_Magic_Effects_Animations_74
+  - first:
+      213: 884470840526339415
+    second: Pixel_Magic_Effects_Animations_75
+  - first:
+      213: -2871429288644785628
+    second: Pixel_Magic_Effects_Animations_76
+  - first:
+      213: 4719762553771131019
+    second: Pixel_Magic_Effects_Animations_77
+  - first:
+      213: -248592727168323503
+    second: Pixel_Magic_Effects_Animations_78
+  - first:
+      213: 8390713774500621249
+    second: Pixel_Magic_Effects_Animations_79
+  - first:
+      213: 100134900816790770
+    second: Pixel_Magic_Effects_Animations_80
+  - first:
+      213: 2175508397597377265
+    second: Pixel_Magic_Effects_Animations_81
+  - first:
+      213: 4640394966102020526
+    second: Pixel_Magic_Effects_Animations_82
+  - first:
+      213: -1919619249220245499
+    second: Pixel_Magic_Effects_Animations_83
+  - first:
+      213: 6378084269575891819
+    second: Pixel_Magic_Effects_Animations_84
+  - first:
+      213: 5140317672648918959
+    second: Pixel_Magic_Effects_Animations_85
+  - first:
+      213: 4782463663043429192
+    second: Pixel_Magic_Effects_Animations_86
+  - first:
+      213: -21511707296462638
+    second: Pixel_Magic_Effects_Animations_87
+  - first:
+      213: 4345276815684892140
+    second: Pixel_Magic_Effects_Animations_88
+  - first:
+      213: -7791802958328790083
+    second: Pixel_Magic_Effects_Animations_89
+  - first:
+      213: -6056794736006262343
+    second: Pixel_Magic_Effects_Animations_90
+  - first:
+      213: 1379074964461527929
+    second: Pixel_Magic_Effects_Animations_91
+  - first:
+      213: -5866078017978064829
+    second: Pixel_Magic_Effects_Animations_92
+  - first:
+      213: 5763350655544318541
+    second: Pixel_Magic_Effects_Animations_93
+  - first:
+      213: -6460997766217953801
+    second: Pixel_Magic_Effects_Animations_94
+  - first:
+      213: -2113388129696090458
+    second: Pixel_Magic_Effects_Animations_95
+  - first:
+      213: 6447466775271265328
+    second: Pixel_Magic_Effects_Animations_96
+  - first:
+      213: 8313123707670398406
+    second: Pixel_Magic_Effects_Animations_97
+  - first:
+      213: 8320600406718253768
+    second: Pixel_Magic_Effects_Animations_98
+  - first:
+      213: -4249646502480918138
+    second: Pixel_Magic_Effects_Animations_99
+  - first:
+      213: -7631173768123930543
+    second: Pixel_Magic_Effects_Animations_100
+  - first:
+      213: -237045947181182571
+    second: Pixel_Magic_Effects_Animations_101
+  - first:
+      213: -7804092076587570011
+    second: Pixel_Magic_Effects_Animations_102
+  - first:
+      213: -3927802144546516253
+    second: Pixel_Magic_Effects_Animations_103
+  - first:
+      213: 5431501796338016801
+    second: Pixel_Magic_Effects_Animations_104
+  - first:
+      213: -6461931505848478121
+    second: Pixel_Magic_Effects_Animations_105
+  - first:
+      213: 3000092220216176600
+    second: Pixel_Magic_Effects_Animations_106
+  - first:
+      213: 4297492978737846397
+    second: Pixel_Magic_Effects_Animations_107
+  - first:
+      213: -2798894428495029413
+    second: Pixel_Magic_Effects_Animations_108
+  - first:
+      213: -8831405703973439080
+    second: Pixel_Magic_Effects_Animations_109
+  - first:
+      213: -3243074906902296728
+    second: Pixel_Magic_Effects_Animations_110
+  - first:
+      213: -61618270269984144
+    second: Pixel_Magic_Effects_Animations_111
+  - first:
+      213: -8094282592168501835
+    second: Pixel_Magic_Effects_Animations_112
+  - first:
+      213: -3192668142401090312
+    second: Pixel_Magic_Effects_Animations_113
+  - first:
+      213: 5146521539952846434
+    second: Pixel_Magic_Effects_Animations_114
+  - first:
+      213: -7339023353659799852
+    second: Pixel_Magic_Effects_Animations_115
+  - first:
+      213: 21984249856220464
+    second: Pixel_Magic_Effects_Animations_116
+  - first:
+      213: -5792696719803293246
+    second: Pixel_Magic_Effects_Animations_117
+  - first:
+      213: -4511809069774169890
+    second: Pixel_Magic_Effects_Animations_118
+  - first:
+      213: -3868401478475727286
+    second: Pixel_Magic_Effects_Animations_119
+  - first:
+      213: -6571523349772122996
+    second: Pixel_Magic_Effects_Animations_120
+  - first:
+      213: -2032634950756914291
+    second: Pixel_Magic_Effects_Animations_121
+  - first:
+      213: -6318546477943268736
+    second: Pixel_Magic_Effects_Animations_122
+  - first:
+      213: 8330037392603840545
+    second: Pixel_Magic_Effects_Animations_123
+  - first:
+      213: 3248410241380575643
+    second: Pixel_Magic_Effects_Animations_124
+  - first:
+      213: 7885159038140996666
+    second: Pixel_Magic_Effects_Animations_125
+  - first:
+      213: -6897155246305813779
+    second: Pixel_Magic_Effects_Animations_126
+  - first:
+      213: 1045058945167992283
+    second: Pixel_Magic_Effects_Animations_127
+  - first:
+      213: -4160137402782969098
+    second: Pixel_Magic_Effects_Animations_128
+  - first:
+      213: 1207606985247148068
+    second: Pixel_Magic_Effects_Animations_129
+  - first:
+      213: -3177787739921660746
+    second: Pixel_Magic_Effects_Animations_130
+  - first:
+      213: -2510110578460225238
+    second: Pixel_Magic_Effects_Animations_131
+  - first:
+      213: 5976470474978662251
+    second: Pixel_Magic_Effects_Animations_132
+  - first:
+      213: -3948030627490372314
+    second: Pixel_Magic_Effects_Animations_133
+  - first:
+      213: 4299637930048513956
+    second: Pixel_Magic_Effects_Animations_134
+  - first:
+      213: 949871421135035956
+    second: Pixel_Magic_Effects_Animations_135
+  - first:
+      213: 3152879599352236386
+    second: Pixel_Magic_Effects_Animations_136
+  - first:
+      213: -3877067953788015294
+    second: Pixel_Magic_Effects_Animations_137
+  - first:
+      213: -2907555461463003929
+    second: Pixel_Magic_Effects_Animations_138
+  - first:
+      213: -1217300792836519109
+    second: Pixel_Magic_Effects_Animations_139
+  - first:
+      213: -1829049448695959547
+    second: Pixel_Magic_Effects_Animations_140
+  - first:
+      213: -1017118586210523208
+    second: Pixel_Magic_Effects_Animations_141
+  - first:
+      213: -382659846536225765
+    second: Pixel_Magic_Effects_Animations_142
+  - first:
+      213: -6974757499534424465
+    second: Pixel_Magic_Effects_Animations_143
+  - first:
+      213: -5473142041234949284
+    second: Pixel_Magic_Effects_Animations_144
+  - first:
+      213: 3315240440637649098
+    second: Pixel_Magic_Effects_Animations_145
+  - first:
+      213: 1824259137961355850
+    second: Pixel_Magic_Effects_Animations_146
+  - first:
+      213: 9006408904684097326
+    second: Pixel_Magic_Effects_Animations_147
+  - first:
+      213: -1485849669415900126
+    second: Pixel_Magic_Effects_Animations_148
+  - first:
+      213: -3999639307538695580
+    second: Pixel_Magic_Effects_Animations_149
+  - first:
+      213: -3545134288982834376
+    second: Pixel_Magic_Effects_Animations_150
+  - first:
+      213: -285527845414854763
+    second: Pixel_Magic_Effects_Animations_151
+  - first:
+      213: -784184114182797503
+    second: Pixel_Magic_Effects_Animations_152
+  - first:
+      213: 9186370010945947185
+    second: Pixel_Magic_Effects_Animations_153
+  - first:
+      213: 2508292076942437725
+    second: Pixel_Magic_Effects_Animations_154
+  - first:
+      213: 8640966350107909427
+    second: Pixel_Magic_Effects_Animations_155
+  - first:
+      213: 1257591794875723306
+    second: Pixel_Magic_Effects_Animations_156
+  - first:
+      213: -5062638194277398225
+    second: Pixel_Magic_Effects_Animations_157
+  - first:
+      213: -5120655689082926771
+    second: Pixel_Magic_Effects_Animations_158
+  - first:
+      213: -4102244771021169200
+    second: Pixel_Magic_Effects_Animations_159
+  - first:
+      213: 3915048264401655052
+    second: Pixel_Magic_Effects_Animations_160
+  - first:
+      213: 1420535877308802064
+    second: Pixel_Magic_Effects_Animations_161
+  - first:
+      213: -5335048378827559225
+    second: Pixel_Magic_Effects_Animations_162
+  - first:
+      213: -557493798419880688
+    second: Pixel_Magic_Effects_Animations_163
+  - first:
+      213: 962548928301581311
+    second: Pixel_Magic_Effects_Animations_164
+  - first:
+      213: -709535651651085114
+    second: Pixel_Magic_Effects_Animations_165
+  - first:
+      213: 8113373284268483151
+    second: Pixel_Magic_Effects_Animations_166
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Fire_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d18590d09cc150f44afa20e20ed660c8
+      internalID: 577117220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 768
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3c9ec44807bc2040afdc8d8c4eed885
+      internalID: -1032142561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68705fa8deb2edc44ad2ec73889984b1
+      internalID: 751792015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_0
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 768
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3809f97cb71ecec47829543a2411f140
+      internalID: -42926611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a322729f170d79f4ea435d5b3821b803
+      internalID: -2106183434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 768
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bb34fe1fcd1e8b4db01eb53916050a7
+      internalID: 543303047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9622e7d489960104599302b4e7f24295
+      internalID: 1024150706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 768
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f710553a67765a3418baf898309ecf83
+      internalID: -1895150141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5e4f1dfcedbdd24fab26263216f4ec7
+      internalID: -237505036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 768
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a9e2d54afcc6604d95c099e682cce5d
+      internalID: -1140516192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 704
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47ac45d9b60c2c74684be7861cdd8c0c
+      internalID: -999292736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_11
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 704
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee25c4e3a2457214e9d012ce2b3943d4
+      internalID: 165837016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_12
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 704
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a9d457972e80e1458841ab98f07fbac
+      internalID: -2146314690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 704
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d4110cf5a853af4d989f86a68181c26
+      internalID: 97354194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_14
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 704
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f51824b12caa0a45ba78120c036fc69
+      internalID: -1942500351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_15
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 704
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e53d84faf8eb4774e938f38689734331
+      internalID: 691024567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_16
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 704
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a41cd33066d8524bbb1d34ae009e1d3
+      internalID: 1741726768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_17
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 704
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01da8eb6981238f4d98c3e6c5cdbef59
+      internalID: 615757949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_18
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 704
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e027de6dcbba89244ac26411ba0ddbff
+      internalID: 1760943429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_19
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 704
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dbbe8ee15b4eb9418d39465b0efee1a
+      internalID: 1267052369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afaaaa266da83304bb41340f7484efa7
+      internalID: 1994504484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_21
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db1cd01993e7a564ebdf62d42f8f3d0f
+      internalID: 1081239156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_22
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b6ebab91b60bee4fb48035e836738dc
+      internalID: -1129891346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d59e2f56fb3cfd64c886910a073d6ce4
+      internalID: -270113750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_24
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f2044ef0a2705a4f85d1e61961e7ecc
+      internalID: 814466435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_25
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ae13b79ee11d3c4782d25d485f61117
+      internalID: -928827904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_26
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d49519781f651c4e8b29dd289ec0a81
+      internalID: -1477744355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_27
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dafc7f21a57ff15498d24f7f9860d524
+      internalID: 1424901999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deb61350fc72ce143bf11c566c2f2838
+      internalID: 393602655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_29
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 611970cbe90cb0741a0c9e734dd8b38d
+      internalID: 421893625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e979d3346041c114f9a6a280de3cecc6
+      internalID: 1412738942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_31
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6610e271dc989aa44bf9b0cd0caa8214
+      internalID: -1086686121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_32
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbf3599bec9edcc4f8d94c71bee12330
+      internalID: -890367947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2ae87fc8daed6e4cbf93178437a7329
+      internalID: 1447255868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58530822a9a8aa24c978f874a92bdefb
+      internalID: 601446717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_35
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 090f9c8ceaa23bc47bb9415557e2d825
+      internalID: -15493912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_36
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d354bc33a1b7f147950f5a2a78e9f2f
+      internalID: -867009466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_37
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec4ab0d1e7320e74ab042d224885b794
+      internalID: -1091335890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_38
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41198c8393a7a634396541af477c47c8
+      internalID: 58164982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_39
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6149af5261ff9874bbebcb75ed0f0b2a
+      internalID: -1820566807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65cf064c5be90704eb8fa779f8e7a3f4
+      internalID: -416542318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_41
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68fe5ec1c357f164db59c4289c6f9ef9
+      internalID: -968299326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_42
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 979a850fac8a46e4487897b7911deb02
+      internalID: 409417954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 993e90dd53374be4f9c8719b728c2281
+      internalID: 2004235460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_44
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18c71d29de883a7458cbdd87c0eedfaf
+      internalID: -1004647379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_45
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 466c365c416d0e84ba70677e6fcbc875
+      internalID: -795356711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_46
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da8fd9729cd6f8a4fb22eb231fc083a7
+      internalID: -15898046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_47
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4de9543c267aadf4cabed2e760f7ebd8
+      internalID: 1477589724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_48
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc4e47f6647719d4ba64eaa785ef5a59
+      internalID: 264582430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_49
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99cb719ddde9ef44d95a4b83b15cc602
+      internalID: 2033689978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e764f09aa3442f3419a1e36133cfe76c
+      internalID: 947381162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_51
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ce3df6ac779e85409e28c1160c58489
+      internalID: -784767038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_52
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a4f28e95c1133c4087d9d39ac13adaa
+      internalID: -2075588193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_5
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 322f1f193dd103b48846a3d55e6f371b
+      internalID: -2043153799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_54
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65c5400f9ac23d74084d4dcac3bb5f3c
+      internalID: -1529337677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_55
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 289aa273e3076d5459bb862b0f6d026f
+      internalID: 79272125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_56
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fff11c6bcfe67e747af861a4b5541038
+      internalID: 1116172367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_57
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 051a8ffb7d553ce42b7699476be4e4b8
+      internalID: 558838819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_58
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a65bfda9c5e9484c953f82368ae61f4
+      internalID: -83947146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18a1bdc4b04a0e245a63da61933e00ad
+      internalID: 1209356886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_60
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7224b30e31eb85d40ad8ab3d41dbb0e1
+      internalID: 29984476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_61
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a71dea48125b041469949e742afaf5d0
+      internalID: -1222246833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_6
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a006f8f83f713e4ba1668b609f4a9e5
+      internalID: -1419261336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_63
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2673cad12112de04389edf792b737fe5
+      internalID: -612509443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_64
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bb095e70ba06df4ba9950f508cf85d4
+      internalID: 1672120815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_65
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37a5859b960df614db367879847c33df
+      internalID: -88437737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_66
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 545e912dad9c8404aa723560d1a60ca2
+      internalID: 2131084076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_67
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3442be50fb0b93d4e8abd43e7264c6bb
+      internalID: 409501785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_68
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cde9c65b3fd621844bafee164db102bd
+      internalID: -1758514321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 707ea47adbb02074f86cd3d0da31c534
+      internalID: 917647360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_70
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: beff0ac38b175b3438dd1c17fa9b0d7a
+      internalID: -1311968153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_71
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c6011928c80264448d183df6669da0c
+      internalID: -1275733529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_7
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0979af5b2f8d87419215759bd8d9752
+      internalID: -1375231927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_73
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c42b86240ca68d24795b2e4578a1489f
+      internalID: -1203150664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_74
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc4dc25dbb5133e41ba8100fce558dac
+      internalID: 1369993657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_75
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45986b63e077a384b8bc990e5023148e
+      internalID: 771941424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_76
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07a484fb2d4c61844b25f62aa2f2eff9
+      internalID: -522136612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_77
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b379fe3ed1f531f49ac898b481b79f16
+      internalID: -1260606545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 971eb6e265f542f4d97f49dfaae37c69
+      internalID: -1163433880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_79
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ca5c0ae073d465408aeb2f525828ad5
+      internalID: -1269981214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_80
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e82a04bfba8d5c1418a573c8e435cfa9
+      internalID: 646366422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_8
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e56cd73f5b535c408e2d1739592a4e7
+      internalID: 445299547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_82
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96b4a1a54f18b4c448c0042dd7ef681c
+      internalID: 1930909544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_83
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a87b7560fc0ed2840932a9b2ca9137d4
+      internalID: -715568887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_84
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c207c92094c4afc41a1f79e55a231c4f
+      internalID: -137151435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_85
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0316cfd945ad964cbc98829f9016d65
+      internalID: -17179236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_86
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5552cd61572842b42a28cfedba71c601
+      internalID: -147634987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f6b8eb6b1b56664eae74050cad6b1e0
+      internalID: -1440466143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_88
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5225355514530246a8a9c6bdd8c119f
+      internalID: 273915524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_89
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 231ada41e54d66f488537375eb9e168f
+      internalID: -1596371614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_9
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3f84c2fe8dfc9b4bb5c3fcd268bcadf
+      internalID: -1333615950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_91
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5b5543ef921b7b40ae6140247aa17da
+      internalID: -849180414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_92
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58bb6259fa7e69b4cac92693bc6f29d6
+      internalID: 1181783481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_93
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81cdd59a1d14e8c44a3fb51d9697181b
+      internalID: -863580460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_94
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2143753b0413b28419a0c609d41c8e5a
+      internalID: -1018537126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_95
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ae68132c7b46604785b17a002d88b38
+      internalID: 1997176361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_96
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81da8b8fbadb4f349acb62feec93b1ee
+      internalID: -1547909624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_97
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86145e16d28f605458edcc880ce05e52
+      internalID: 883410196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_Magic_Effects_Animations_98
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c7fab358ee51904f9e1b65020424f58
+      internalID: -896289751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 46122f9edee5e9345bc84cd9f5d6865a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Fire_0: 577117220
+      Fire_1: -999292736
+      Fire_2: 1994504484
+      Fire_3: 1412738942
+      Fire_4: -416542318
+      Fire_5: 947381162
+      Fire_6: 1209356886
+      Fire_7: 917647360
+      Fire_8: -1163433880
+      Fire_9: -1440466143
+      Pixel_Magic_Effects_Animations_1: -1032142561
+      Pixel_Magic_Effects_Animations_11: 165837016
+      Pixel_Magic_Effects_Animations_12: -2146314690
+      Pixel_Magic_Effects_Animations_14: -1942500351
+      Pixel_Magic_Effects_Animations_15: 691024567
+      Pixel_Magic_Effects_Animations_16: 1741726768
+      Pixel_Magic_Effects_Animations_17: 615757949
+      Pixel_Magic_Effects_Animations_18: 1760943429
+      Pixel_Magic_Effects_Animations_19: 1267052369
+      Pixel_Magic_Effects_Animations_2: 751792015
+      Pixel_Magic_Effects_Animations_21: 1081239156
+      Pixel_Magic_Effects_Animations_22: -1129891346
+      Pixel_Magic_Effects_Animations_24: 814466435
+      Pixel_Magic_Effects_Animations_25: -928827904
+      Pixel_Magic_Effects_Animations_26: -1477744355
+      Pixel_Magic_Effects_Animations_27: 1424901999
+      Pixel_Magic_Effects_Animations_28: 393602655
+      Pixel_Magic_Effects_Animations_29: 421893625
+      Pixel_Magic_Effects_Animations_31: -1086686121
+      Pixel_Magic_Effects_Animations_32: -890367947
+      Pixel_Magic_Effects_Animations_34: 601446717
+      Pixel_Magic_Effects_Animations_35: -15493912
+      Pixel_Magic_Effects_Animations_36: -867009466
+      Pixel_Magic_Effects_Animations_37: -1091335890
+      Pixel_Magic_Effects_Animations_38: 58164982
+      Pixel_Magic_Effects_Animations_39: -1820566807
+      Pixel_Magic_Effects_Animations_4: -2106183434
+      Pixel_Magic_Effects_Animations_41: -968299326
+      Pixel_Magic_Effects_Animations_42: 409417954
+      Pixel_Magic_Effects_Animations_44: -1004647379
+      Pixel_Magic_Effects_Animations_45: -795356711
+      Pixel_Magic_Effects_Animations_46: -15898046
+      Pixel_Magic_Effects_Animations_47: 1477589724
+      Pixel_Magic_Effects_Animations_48: 264582430
+      Pixel_Magic_Effects_Animations_49: 2033689978
+      Pixel_Magic_Effects_Animations_5: 543303047
+      Pixel_Magic_Effects_Animations_51: -784767038
+      Pixel_Magic_Effects_Animations_52: -2075588193
+      Pixel_Magic_Effects_Animations_54: -1529337677
+      Pixel_Magic_Effects_Animations_55: 79272125
+      Pixel_Magic_Effects_Animations_56: 1116172367
+      Pixel_Magic_Effects_Animations_57: 558838819
+      Pixel_Magic_Effects_Animations_58: -83947146
+      Pixel_Magic_Effects_Animations_6: 1024150706
+      Pixel_Magic_Effects_Animations_60: 29984476
+      Pixel_Magic_Effects_Animations_61: -1222246833
+      Pixel_Magic_Effects_Animations_63: -612509443
+      Pixel_Magic_Effects_Animations_64: 1672120815
+      Pixel_Magic_Effects_Animations_65: -88437737
+      Pixel_Magic_Effects_Animations_66: 2131084076
+      Pixel_Magic_Effects_Animations_67: 409501785
+      Pixel_Magic_Effects_Animations_68: -1758514321
+      Pixel_Magic_Effects_Animations_7: -1895150141
+      Pixel_Magic_Effects_Animations_70: -1311968153
+      Pixel_Magic_Effects_Animations_71: -1275733529
+      Pixel_Magic_Effects_Animations_73: -1203150664
+      Pixel_Magic_Effects_Animations_74: 1369993657
+      Pixel_Magic_Effects_Animations_75: 771941424
+      Pixel_Magic_Effects_Animations_76: -522136612
+      Pixel_Magic_Effects_Animations_77: -1260606545
+      Pixel_Magic_Effects_Animations_79: -1269981214
+      Pixel_Magic_Effects_Animations_8: -237505036
+      Pixel_Magic_Effects_Animations_80: 646366422
+      Pixel_Magic_Effects_Animations_82: 1930909544
+      Pixel_Magic_Effects_Animations_83: -715568887
+      Pixel_Magic_Effects_Animations_84: -137151435
+      Pixel_Magic_Effects_Animations_85: -17179236
+      Pixel_Magic_Effects_Animations_86: -147634987
+      Pixel_Magic_Effects_Animations_88: 273915524
+      Pixel_Magic_Effects_Animations_89: -1596371614
+      Pixel_Magic_Effects_Animations_9: -1140516192
+      Pixel_Magic_Effects_Animations_91: -849180414
+      Pixel_Magic_Effects_Animations_92: 1181783481
+      Pixel_Magic_Effects_Animations_93: -863580460
+      Pixel_Magic_Effects_Animations_94: -1018537126
+      Pixel_Magic_Effects_Animations_95: 1997176361
+      Pixel_Magic_Effects_Animations_96: -1547909624
+      Pixel_Magic_Effects_Animations_97: 883410196
+      Pixel_Magic_Effects_Animations_98: -896289751
+      Wind_0: -42926611
+      Wind_1: 97354194
+      Wind_2: -270113750
+      Wind_3: 1447255868
+      Wind_4: 2004235460
+      Wind_5: -2043153799
+      Wind_6: -1419261336
+      Wind_7: -1375231927
+      Wind_8: 445299547
+      Wind_9: -1333615950
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

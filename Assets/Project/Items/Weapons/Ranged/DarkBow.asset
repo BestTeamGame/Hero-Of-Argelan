@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7e2447be11c4570878338fe6d6d2092, type: 3}
+  m_Name: DarkBow
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Items.Weapons.Ranged.DarkBowWeaponData
+  itemName: "\u0422\u0435\u043C\u043D\u044B\u0439 \u043B\u0443\u043A"
+  description: "Обычный выстрел расходует 1 стрелу и перезаряжается 2 с. Пока обычный выстрел на кулдауне или стрел нет, выпускает тёмную стрелу за 8 ОЗ без расхода боеприпасов и кулдауна."
+  icon: {fileID: 21300000, guid: f9d216c78bfbee84bbe545ee221edce3, type: 3}
+  statModifiers: []
+  itemEffects: []
+  baseDamage: 40
+  attackCooldown: 2
+  attackAnimationTrigger: BowAttack
+  arrowCost: 1
+  projectilePrefab: {fileID: 2456106193020761419, guid: 0a120093bdcd46846813b286a93272c6, type: 3}
+  projectileSpeed: 12
+  healthCost: 8
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 128
