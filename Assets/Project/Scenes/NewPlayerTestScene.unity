@@ -12670,15 +12670,15 @@ PrefabInstance:
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: activeSkill
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 9d2075a3ae0947879f985ed935239ef1, type: 2}
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: weaponSlot1
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: c1adbc8a45044681b66e2a24c5e72d37, type: 2}
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: weaponSlot2
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 3a9de628f2b143cf8d7d9dfe39017bb3, type: 2}
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: keyItems.Array.size
       value: 5
@@ -12706,6 +12706,10 @@ PrefabInstance:
     - target: {fileID: 3128657516402884575, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 3284966986954769631, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: manaRegenerationPerSecond
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 7512026019566908471, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: m_LocalPosition.x

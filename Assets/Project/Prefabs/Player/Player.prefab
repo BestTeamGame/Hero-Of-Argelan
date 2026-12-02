@@ -358,6 +358,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.PlayerScripts.PlayerMana
   currentMana: 0
+  manaRegenerationPerSecond: 1.5
 --- !u!114 &7842429414785023289
 MonoBehaviour:
   m_ObjectHideFlags: 0
