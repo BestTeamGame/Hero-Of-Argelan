@@ -52,7 +52,7 @@ namespace Project.Scripts.Converters
                     $"{name}: {FormatAbsolute(modifier.Value)}",
 
                 StatType.Defense =>
-                    $"{name}: {FormatAbsolute(modifier.Value)}",
+                    $"{name}: {FormatPercent(modifier.Value)}",
 
                 StatType.MeleeDamage =>
                     $"{name}: {FormatPercent(modifier.Value)}",

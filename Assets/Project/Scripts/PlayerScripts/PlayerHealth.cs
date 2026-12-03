@@ -59,6 +59,9 @@ namespace Project.Scripts.PlayerScripts
             if (isDead || damage <= 0f)
                 return false;
 
+            float defensePercent = stats.GetStat(StatType.Defense);
+            damage -= damage * (defensePercent / 100f);
+
             float previousHealth = currentHealth;
 
             currentHealth = Mathf.Max(
