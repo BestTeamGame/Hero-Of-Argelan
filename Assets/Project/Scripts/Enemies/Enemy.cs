@@ -1,69 +1,73 @@
 
 using UnityEngine;
 
-public class Enemy : MonoBehaviour
+namespace Project.Scripts.Enemies
 {
-    [Header("Health")]
-    public int maxHealth = 100;
-    protected int currentHealth;
-
-    protected bool isDead;
-
-    [Header("Platform Safety")]
-    [Tooltip("Максимальная разница высоты для преследования игрока.")]
-    public float maxVerticalChaseDistance = 1.5f;
-
-    protected virtual void Start()
+    public class Enemy : MonoBehaviour
     {
-        currentHealth = maxHealth;
-    }
+        [Header("Health")]
+        public int maxHealth = 100;
+        protected int currentHealth;
 
-    // Проверяем, находится ли игрок примерно на той же высоте.
-    // Это предотвращает преследование через недоступные платформы.
-    protected bool IsPlayerOnReachableHeight(Transform target)
-    {
-        if (target == null)
-            return false;
+        protected bool isDead;
 
-        float verticalDistance =
-            Mathf.Abs(target.position.y - transform.position.y);
+        [Header("Platform Safety")]
+        [Tooltip("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ.")]
+        public float maxVerticalChaseDistance = 1.5f;
 
-        return verticalDistance <= maxVerticalChaseDistance;
-    }
+        protected virtual void Start()
+        {
+            currentHealth = maxHealth;
+        }
 
-    public virtual void TakeDamage(int damage)
-    {
-        if (isDead || damage <= 0)
-            return;
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ.
+        // пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+        protected bool IsPlayerOnReachableHeight(Transform target)
+        {
+            if (!target)
+                return false;
 
-        currentHealth -= damage;
-        currentHealth = Mathf.Max(0, currentHealth);
+            float verticalDistance =
+                Mathf.Abs(target.position.y - transform.position.y);
 
-        Debug.Log(gameObject.name + " получил урон: " + damage);
+            return verticalDistance <= maxVerticalChaseDistance;
+        }
 
-        if (currentHealth <= 0)
-            Die();
-    }
+        // ReSharper disable Unity.PerformanceAnalysis
+        public virtual void TakeDamage(int damage)
+        {
+            if (isDead || damage <= 0)
+                return;
 
-    protected virtual void Die()
-    {
-        if (isDead)
-            return;
+            currentHealth -= damage;
+            currentHealth = Mathf.Max(0, currentHealth);
 
-        isDead = true;
+            Debug.Log(gameObject.name + " пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ: " + damage);
 
-        Debug.Log(gameObject.name + " умер");
+            if (currentHealth <= 0)
+                Die();
+        }
 
-        Destroy(gameObject, 2f);
-    }
+        protected virtual void Die()
+        {
+            if (isDead)
+                return;
 
-    public int GetCurrentHealth()
-    {
-        return currentHealth;
-    }
+            isDead = true;
 
-    public int GetMaxHealth()
-    {
-        return maxHealth;
+            Debug.Log(gameObject.name + " пїЅпїЅпїЅпїЅ");
+
+            Destroy(gameObject, 2f);
+        }
+
+        public int GetCurrentHealth()
+        {
+            return currentHealth;
+        }
+
+        public int GetMaxHealth()
+        {
+            return maxHealth;
+        }
     }
 }

@@ -1,4 +1,3 @@
-using Project.Scripts;
 using Project.Scripts.Combat;
 using Project.Scripts.Inventory.Items;
 using Project.Scripts.PlayerScripts;

@@ -115,8 +115,7 @@ namespace Project.Scripts.PlayerScripts
 
             if (useAlternateAttack)
             {
-                if (alternateAttack == null ||
-                    !alternateAttack.CanUseAlternateAttack(context) ||
+                if (!alternateAttack.CanUseAlternateAttack(context) ||
                     !alternateAttack.TryConsumeAlternateResources(context))
                 {
                     return false;
@@ -145,9 +144,7 @@ namespace Project.Scripts.PlayerScripts
                 HasAttackAnimation(weapon.AttackAnimationTrigger))
             {
                 pendingWeapon = weapon;
-                pendingAlternateAttack = useAlternateAttack
-                    ? alternateAttack
-                    : null;
+                pendingAlternateAttack = null;
                 pendingAttackContext = attackContext;
                 hasPendingAttack = true;
                 isAttackAnimationPlaying = true;

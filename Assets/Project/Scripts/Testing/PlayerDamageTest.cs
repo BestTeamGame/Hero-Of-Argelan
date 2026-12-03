@@ -1,7 +1,7 @@
 using Project.Scripts.PlayerScripts;
 using UnityEngine;
 
-namespace Project.Testing
+namespace Project.Scripts.Testing
 {
     public class PlayerDamageTest : MonoBehaviour
     {
