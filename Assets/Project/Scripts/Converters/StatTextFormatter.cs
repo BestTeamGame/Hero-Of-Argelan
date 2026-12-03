@@ -70,7 +70,7 @@ namespace Project.Scripts.Converters
                     $"{name}: {FormatPercent(modifier.Value)}",
 
                 StatType.CritChance =>
-                    $"{name}: {FormatPercent(modifier.Value)}",
+                    $"{name}: {FormatPercent(modifier.Value * 100f)}",
 
                 StatType.CritMultiplier =>
                     $"{name}: {FormatMultiplier(modifier.Value)}",

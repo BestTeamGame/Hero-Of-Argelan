@@ -312,8 +312,16 @@ namespace Project.Scripts.PlayerScripts
             float multiplier =
                 stats.GetStat(weapon.DamageStat);
 
-            return weapon.BaseDamage *
-                   multiplier;
+            float damage = weapon.BaseDamage * multiplier;
+            float criticalChance = stats.GetStat(StatType.CritChance);
+
+            if (criticalChance > 0f &&
+                (criticalChance >= 1f || Random.value < criticalChance))
+            {
+                damage *= stats.GetStat(StatType.CritMultiplier);
+            }
+
+            return damage;
         }
 
         private Vector2 GetAttackDirection()
