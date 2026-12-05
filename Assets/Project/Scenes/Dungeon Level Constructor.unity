@@ -422,7 +422,7 @@ GameObject:
   m_Component:
   - component: {fileID: 548213711}
   - component: {fileID: 548213710}
-  - component: {fileID: 548213709}
+  - component: {fileID: 548213712}
   m_Layer: 0
   m_Name: Grid
   m_TagString: Untagged
@@ -430,158 +430,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &548213709
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 548213708}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fccbc4aa8073aa752a84bc529e88f8de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomLevelGenerator
-  ground: {fileID: 747042824}
-  platforms: {fileID: 1163414908}
-  background: {fileID: 2082740004}
-  decor: {fileID: 0}
-  hazards: {fileID: 0}
-  ladders: {fileID: 0}
-  wallTL: {fileID: 11400000, guid: 0f933af4e229551e6a780061fd66f21c, type: 2}
-  wallT: {fileID: 11400000, guid: 9216cdf85ea0cae14a44f567e594e2af, type: 2}
-  wallTR: {fileID: 11400000, guid: 5c9b5d5bb278181268332bd562beefc6, type: 2}
-  wallL: {fileID: 11400000, guid: ff8f86f1e06b29252971efcccda03e63, type: 2}
-  wallC: {fileID: 11400000, guid: b4966d379e8ae8ea7b5c0cb1c2b4d8e2, type: 2}
-  wallR: {fileID: 11400000, guid: 145d4a58d16394e5f850225671af7a06, type: 2}
-  wallBL: {fileID: 11400000, guid: d7a2ff1875c93c6a9b22db70ffbba8e0, type: 2}
-  wallB: {fileID: 11400000, guid: 572e7d05285a2f729a56f3e9e4b46555, type: 2}
-  wallBR: {fileID: 11400000, guid: 2c5a21eeca0037925a597a2009245c56, type: 2}
-  wallFill:
-  - {fileID: 11400000, guid: 41b6e37c7dc609c7cb38ea35e4d833f1, type: 2}
-  - {fileID: 11400000, guid: 0c789f625592260eb9cdd6bf728799db, type: 2}
-  - {fileID: 11400000, guid: 5160547e14e33b5bf9124d35bef11f3c, type: 2}
-  - {fileID: 11400000, guid: 208d0dbdecb0d2086ab7c377a9c1d529, type: 2}
-  - {fileID: 11400000, guid: 32549b009af254e8086d755d88c39573, type: 2}
-  - {fileID: 11400000, guid: 51dd7c83cadf18d0cbdb9eee2c01ae3d, type: 2}
-  - {fileID: 11400000, guid: f72b1c90993776ba59ab05240a8fd043, type: 2}
-  platformLeft: {fileID: 11400000, guid: 343ec70d4304af6658d8229cde9699d0, type: 2}
-  platformMid: {fileID: 11400000, guid: 0667e220c018ef34e8eef3b23a5fb88c, type: 2}
-  platformRight: {fileID: 11400000, guid: b0220ecb14ba28cc2b0da4b295c24030, type: 2}
-  ladderTile: {fileID: 11400000, guid: 7292e2ecfc1409a748c4c2dde6c2fa9b, type: 2}
-  ladderTopTile: {fileID: 11400000, guid: f678995accc9c0b18a1db45988f80d34, type: 2}
-  shaftStyle: 2
-  ladderShaftChance: 0.49
-  spikeTiles:
-  - {fileID: 11400000, guid: 57a798dbf8ccc6567a7e8ab3716536be, type: 2}
-  - {fileID: 11400000, guid: 267af622cef06bdc0b171d37849e4370, type: 2}
-  - {fileID: 11400000, guid: 6ebdc85f1934e4cec997b60baf9e75da, type: 2}
-  - {fileID: 11400000, guid: d92a31b496d63e106afd1428e268508e, type: 2}
-  - {fileID: 11400000, guid: db6f4c9a74ace0324ad2a93329adb3a9, type: 2}
-  - {fileID: 11400000, guid: d9ec15db128cfad70b9739d2ef1cb880, type: 2}
-  sawFloorL: {fileID: 11400000, guid: d7ec2a7547b6aced0b6c7e3a81d910c1, type: 2}
-  sawFloorM: {fileID: 11400000, guid: e0f2551d5348346c0998324fc0cac146, type: 2}
-  sawFloorR: {fileID: 11400000, guid: 171f4533b83b6ae9688ab15bd73cf48b, type: 2}
-  sawCeilL: {fileID: 11400000, guid: 7983a879093749bdbb7fd996e7161ad3, type: 2}
-  sawCeilM: {fileID: 11400000, guid: 4e2fabc7ad6ce07e0a2d5fa7b2378a9b, type: 2}
-  sawCeilR: {fileID: 11400000, guid: 9c02a054024acfd418d02761c33c20fc, type: 2}
-  sawCeilChance: 0.39
-  chestClosed: {fileID: 11400000, guid: d6b938d38be09e2e5aa9da8dc372244d, type: 2}
-  chestOpen: {fileID: 11400000, guid: 14357113a981c97519e55f4bd33f9cf2, type: 2}
-  chestOpenChance: 0.2
-  chestPrefabs: []
-  chestChanceNormal: 0.12
-  chestsInTreasureRoom: {x: 1, y: 2}
-  floorDecor:
-  - {fileID: 11400000, guid: 9b9deaa4d8c631342a620814877ca4c5, type: 2}
-  - {fileID: 11400000, guid: c194edd984a7b898c86a7c07bb51c2f0, type: 2}
-  - {fileID: 11400000, guid: d286c9321b05ed59e88f18ac8b6daaa1, type: 2}
-  - {fileID: 11400000, guid: 53c2dc84fc54589ef8b366196f7dc147, type: 2}
-  - {fileID: 11400000, guid: 3a43b57953bb02520a57e15faeded8b4, type: 2}
-  - {fileID: 11400000, guid: b7654a7b4a959a6e3ac42c66c7c424c6, type: 2}
-  - {fileID: 11400000, guid: 01aeaf10a61b803a985e7c022e15a5cf, type: 2}
-  - {fileID: 11400000, guid: 2f0cb5218d86f91eb8a5e2d35edfbb1c, type: 2}
-  - {fileID: 11400000, guid: 1421b560b94f12aeeb96c110a37ff3d2, type: 2}
-  fenceTiles:
-  - {fileID: 11400000, guid: dff7036a3b4b2f9099bb4e22e0e7bd86, type: 2}
-  - {fileID: 11400000, guid: 3024a0dfa92d419468c4bdbe92920298, type: 2}
-  - {fileID: 11400000, guid: 52199d3db52d1fddebb63c6e25e01e3b, type: 2}
-  - {fileID: 11400000, guid: f89933e963caf4f6f9b45d60d30e572f, type: 2}
-  chainTiles:
-  - {fileID: 11400000, guid: eaf23574d4a9ab9d8a519c44fb6fd157, type: 2}
-  - {fileID: 11400000, guid: 3254f177fe114c604b9d4736ee09b2e0, type: 2}
-  - {fileID: 11400000, guid: fd553011636244d05a21bf7314b2d997, type: 2}
-  garlandL: {fileID: 11400000, guid: 99b2ad55c2520eb889593133f923d349, type: 2}
-  garlandM: {fileID: 11400000, guid: d81d7128874a608b99b3003a05fc67d6, type: 2}
-  garlandR: {fileID: 11400000, guid: 111b75d852873b5a3b8aae717c0166ed, type: 2}
-  cageTop: {fileID: 11400000, guid: 3cfd7fa64a83bfaceaa2bb3ccdae86d8, type: 2}
-  cageBottom: {fileID: 11400000, guid: 4d98e03b2a8cd6ba6960d5c778f02d80, type: 2}
-  cobwebLeft: {fileID: 11400000, guid: e47feec850d32b106b21565fdf1d8863, type: 2}
-  cobwebRight: {fileID: 11400000, guid: 7389f8fba0d3f69f8b67ba6809540c2a, type: 2}
-  windowTL: {fileID: 11400000, guid: e7076f6d0890c42b3ab920df5e3c65cf, type: 2}
-  windowTR: {fileID: 11400000, guid: 9bf9e668743e28a2e9aaf611d5f0c2cd, type: 2}
-  windowBL: {fileID: 11400000, guid: 1b32f86dbdb407268ba54155d8f07181, type: 2}
-  windowBR: {fileID: 11400000, guid: b893ad54fb8c17c249a38a9afddfe3c9, type: 2}
-  eyesTL: {fileID: 11400000, guid: 229fd7761480d97a8a7fc4a3c8ab4dcc, type: 2}
-  eyesTR: {fileID: 11400000, guid: dad4388c34e11cbc6aa794e80f02888f, type: 2}
-  eyesBL: {fileID: 11400000, guid: a1cbabd8ab13761a98b7f3e5a90bf1cc, type: 2}
-  eyesBR: {fileID: 11400000, guid: 96df5cbc124c645d0b6e7efa3740be10, type: 2}
-  doorTop: {fileID: 11400000, guid: d0dc2c1a28819ad22a2a4b7638579b3f, type: 2}
-  doorBottom: {fileID: 11400000, guid: b9ae60d6a29ae9259bb9dd80745f5f2b, type: 2}
-  decorPerRoom: {x: 2, y: 5}
-  chainsPerRoom: {x: 0, y: 3}
-  fenceChance: 0.25
-  garlandChance: 0.25
-  cageChance: 0.12
-  cobwebChance: 0.4
-  windowChance: 0.5
-  eyesChance: 0.12
-  backgroundTiles:
-  - {fileID: 11400000, guid: fd3770cf1b513c59fa45b7c1fd9b9cd3, type: 2}
-  - {fileID: 11400000, guid: 9a2d9be403a58665494826356a097804, type: 2}
-  - {fileID: 11400000, guid: a165a414a1eb33c069b062972014d035, type: 2}
-  - {fileID: 11400000, guid: 7f1c43286e472832082378ec74ad78e5, type: 2}
-  - {fileID: 11400000, guid: fa22469c8706e90969d52999c2c37fbc, type: 2}
-  - {fileID: 11400000, guid: 90b8dcfcf1e0d767ba865feb0a984d53, type: 2}
-  - {fileID: 11400000, guid: 672136f005cadb1e89e4782838f1f3a3, type: 2}
-  - {fileID: 11400000, guid: 38cfab293d28d57f7a22b489eb8c741b, type: 2}
-  - {fileID: 11400000, guid: f26ec6d71bee3c8248f488ffdb8fdcc1, type: 2}
-  - {fileID: 11400000, guid: 5fd2ff0fa00ef8a02b1f344e6e6cefd7, type: 2}
-  - {fileID: 11400000, guid: 5729c376b7472fe71a64146ce7787c79, type: 2}
-  - {fileID: 11400000, guid: a857f65aaf477e0fe83f0875ad931184, type: 2}
-  - {fileID: 11400000, guid: 34126c6acc9977b2db5939c19cc69473, type: 2}
-  - {fileID: 11400000, guid: a1a001c67047aeda59894a760301bf8b, type: 2}
-  gridCols: 23
-  gridRows: 12
-  roomW: 25
-  roomH: 14
-  wall: 2
-  doorHeight: 4
-  shaftWidth: 4
-  climbStep: 3
-  sideRoomChance: 0.5
-  weightNormal: 5
-  weightTrap: 2
-  weightHall: 2
-  weightTreasure: 1.5
-  sideRoomTreasureChance: 0.457
-  platformsPerRoom: {x: 1, y: 3}
-  platformLength: {x: 3, y: 5}
-  bumpsPerRoom: {x: 0, y: 3}
-  ceilingChunksPerRoom: {x: 0, y: 2}
-  roomPrefabs: []
-  prefabChance: 0.3
-  floorProps: []
-  ceilingProps: []
-  wallProps: []
-  propsPerRoom: {x: 3, y: 6}
-  enemyPrefabs: []
-  enemiesPerRoom: {x: 0, y: 2}
-  player: {fileID: 0}
-  exitMarker: {fileID: 0}
-  randomSeed: 1
-  seed: 0
-  generateOnStart: 1
 --- !u!156049354 &548213710
 Grid:
   m_ObjectHideFlags: 0
@@ -615,6 +463,209 @@ Transform:
   - {fileID: 112222939}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &548213712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 548213708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df065f2caea0baa4b887c9b54eacb9c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomLevelGenerator
+  ground: {fileID: 747042824}
+  platforms: {fileID: 1163414908}
+  background: {fileID: 2082740004}
+  decor: {fileID: 498954324}
+  hazards: {fileID: 1019017587}
+  ladders: {fileID: 112222941}
+  wallTL: {fileID: 11400000, guid: 0f933af4e229551e6a780061fd66f21c, type: 2}
+  wallT: {fileID: 11400000, guid: 9216cdf85ea0cae14a44f567e594e2af, type: 2}
+  wallTR: {fileID: 11400000, guid: 5c9b5d5bb278181268332bd562beefc6, type: 2}
+  wallL: {fileID: 11400000, guid: ff8f86f1e06b29252971efcccda03e63, type: 2}
+  wallC: {fileID: 11400000, guid: b4966d379e8ae8ea7b5c0cb1c2b4d8e2, type: 2}
+  wallR: {fileID: 11400000, guid: 145d4a58d16394e5f850225671af7a06, type: 2}
+  wallBL: {fileID: 11400000, guid: d7a2ff1875c93c6a9b22db70ffbba8e0, type: 2}
+  wallB: {fileID: 11400000, guid: 572e7d05285a2f729a56f3e9e4b46555, type: 2}
+  wallBR: {fileID: 11400000, guid: 2c5a21eeca0037925a597a2009245c56, type: 2}
+  wallFill:
+  - {fileID: 11400000, guid: 41b6e37c7dc609c7cb38ea35e4d833f1, type: 2}
+  - {fileID: 11400000, guid: 0c789f625592260eb9cdd6bf728799db, type: 2}
+  - {fileID: 11400000, guid: bf9ce31c683ee79df875f0ba303973f5, type: 2}
+  - {fileID: 11400000, guid: 32549b009af254e8086d755d88c39573, type: 2}
+  - {fileID: 11400000, guid: 51dd7c83cadf18d0cbdb9eee2c01ae3d, type: 2}
+  - {fileID: 11400000, guid: f72b1c90993776ba59ab05240a8fd043, type: 2}
+  - {fileID: 11400000, guid: 0c98e3cb8561c209c8e42925387c4bd6, type: 2}
+  - {fileID: 11400000, guid: d4836e6b2a2ffb8b7bb8bb17e371e124, type: 2}
+  wallDeepTiles:
+  - {fileID: 11400000, guid: b4966d379e8ae8ea7b5c0cb1c2b4d8e2, type: 2}
+  - {fileID: 11400000, guid: 58df559986de2bc8a9923e9b808ed37c, type: 2}
+  - {fileID: 11400000, guid: 9a2d9be403a58665494826356a097804, type: 2}
+  - {fileID: 11400000, guid: a165a414a1eb33c069b062972014d035, type: 2}
+  - {fileID: 11400000, guid: 672136f005cadb1e89e4782838f1f3a3, type: 2}
+  - {fileID: 11400000, guid: f26ec6d71bee3c8248f488ffdb8fdcc1, type: 2}
+  - {fileID: 11400000, guid: a857f65aaf477e0fe83f0875ad931184, type: 2}
+  platformLeft: {fileID: 11400000, guid: 343ec70d4304af6658d8229cde9699d0, type: 2}
+  platformMid: {fileID: 11400000, guid: 0667e220c018ef34e8eef3b23a5fb88c, type: 2}
+  platformRight: {fileID: 11400000, guid: b0220ecb14ba28cc2b0da4b295c24030, type: 2}
+  ladderTile: {fileID: 11400000, guid: 7292e2ecfc1409a748c4c2dde6c2fa9b, type: 2}
+  ladderTopTile: {fileID: 11400000, guid: f678995accc9c0b18a1db45988f80d34, type: 2}
+  shaftStyle: 2
+  ladderShaftChance: 0.409
+  spikeTiles:
+  - {fileID: 11400000, guid: 57a798dbf8ccc6567a7e8ab3716536be, type: 2}
+  - {fileID: 11400000, guid: 267af622cef06bdc0b171d37849e4370, type: 2}
+  - {fileID: 11400000, guid: 6ebdc85f1934e4cec997b60baf9e75da, type: 2}
+  - {fileID: 11400000, guid: d92a31b496d63e106afd1428e268508e, type: 2}
+  - {fileID: 11400000, guid: db6f4c9a74ace0324ad2a93329adb3a9, type: 2}
+  - {fileID: 11400000, guid: d9ec15db128cfad70b9739d2ef1cb880, type: 2}
+  sawFloorL: {fileID: 11400000, guid: d7ec2a7547b6aced0b6c7e3a81d910c1, type: 2}
+  sawFloorM: {fileID: 11400000, guid: e0f2551d5348346c0998324fc0cac146, type: 2}
+  sawFloorR: {fileID: 11400000, guid: 171f4533b83b6ae9688ab15bd73cf48b, type: 2}
+  sawCeilL: {fileID: 11400000, guid: 7983a879093749bdbb7fd996e7161ad3, type: 2}
+  sawCeilM: {fileID: 11400000, guid: 4e2fabc7ad6ce07e0a2d5fa7b2378a9b, type: 2}
+  sawCeilR: {fileID: 11400000, guid: 9c02a054024acfd418d02761c33c20fc, type: 2}
+  sawCeilChance: 0.5
+  chestClosed: {fileID: 11400000, guid: 14357113a981c97519e55f4bd33f9cf2, type: 2}
+  chestOpen: {fileID: 11400000, guid: d6b938d38be09e2e5aa9da8dc372244d, type: 2}
+  chestPrefabs: []
+  chestLoot: []
+  chestChanceNormal: 0.139
+  chestsInTreasureRoom: {x: 1, y: 2}
+  chestSortingOrder: -2
+  crateTiles:
+  - {fileID: 11400000, guid: 9b9deaa4d8c631342a620814877ca4c5, type: 2}
+  - {fileID: 11400000, guid: c9db45519195607c58e00df4ea72f8a9, type: 2}
+  barrelTiles:
+  - {fileID: 11400000, guid: c194edd984a7b898c86a7c07bb51c2f0, type: 2}
+  potTiles:
+  - {fileID: 11400000, guid: d286c9321b05ed59e88f18ac8b6daaa1, type: 2}
+  - {fileID: 11400000, guid: 53c2dc84fc54589ef8b366196f7dc147, type: 2}
+  boneTiles:
+  - {fileID: 11400000, guid: 01aeaf10a61b803a985e7c022e15a5cf, type: 2}
+  - {fileID: 11400000, guid: 2f0cb5218d86f91eb8a5e2d35edfbb1c, type: 2}
+  - {fileID: 11400000, guid: 1421b560b94f12aeeb96c110a37ff3d2, type: 2}
+  signTiles:
+  - {fileID: 11400000, guid: 3a43b57953bb02520a57e15faeded8b4, type: 2}
+  - {fileID: 11400000, guid: b7654a7b4a959a6e3ac42c66c7c424c6, type: 2}
+  fenceTiles:
+  - {fileID: 11400000, guid: dff7036a3b4b2f9099bb4e22e0e7bd86, type: 2}
+  - {fileID: 11400000, guid: 3024a0dfa92d419468c4bdbe92920298, type: 2}
+  - {fileID: 11400000, guid: 52199d3db52d1fddebb63c6e25e01e3b, type: 2}
+  - {fileID: 11400000, guid: f89933e963caf4f6f9b45d60d30e572f, type: 2}
+  chainTiles:
+  - {fileID: 11400000, guid: eaf23574d4a9ab9d8a519c44fb6fd157, type: 2}
+  - {fileID: 11400000, guid: 3254f177fe114c604b9d4736ee09b2e0, type: 2}
+  - {fileID: 11400000, guid: fd553011636244d05a21bf7314b2d997, type: 2}
+  garlandL: {fileID: 11400000, guid: 99b2ad55c2520eb889593133f923d349, type: 2}
+  garlandM: {fileID: 11400000, guid: d81d7128874a608b99b3003a05fc67d6, type: 2}
+  garlandR: {fileID: 11400000, guid: 111b75d852873b5a3b8aae717c0166ed, type: 2}
+  cageTop: {fileID: 11400000, guid: 3cfd7fa64a83bfaceaa2bb3ccdae86d8, type: 2}
+  cageBottom: {fileID: 11400000, guid: 4d98e03b2a8cd6ba6960d5c778f02d80, type: 2}
+  cobwebLeft: {fileID: 11400000, guid: e47feec850d32b106b21565fdf1d8863, type: 2}
+  cobwebRight: {fileID: 11400000, guid: 7389f8fba0d3f69f8b67ba6809540c2a, type: 2}
+  stalactiteL: {fileID: 11400000, guid: ab25b673f1d744b8abc991c731955aa7, type: 2}
+  stalactiteR: {fileID: 11400000, guid: 0887fb7b1360a0debb2200fc9c198f06, type: 2}
+  windowTL: {fileID: 11400000, guid: e7076f6d0890c42b3ab920df5e3c65cf, type: 2}
+  windowTR: {fileID: 11400000, guid: 9bf9e668743e28a2e9aaf611d5f0c2cd, type: 2}
+  windowBL: {fileID: 11400000, guid: 1b32f86dbdb407268ba54155d8f07181, type: 2}
+  windowBR: {fileID: 11400000, guid: b893ad54fb8c17c249a38a9afddfe3c9, type: 2}
+  eyesTL: {fileID: 11400000, guid: 229fd7761480d97a8a7fc4a3c8ab4dcc, type: 2}
+  eyesTR: {fileID: 11400000, guid: dad4388c34e11cbc6aa794e80f02888f, type: 2}
+  eyesBL: {fileID: 11400000, guid: a1cbabd8ab13761a98b7f3e5a90bf1cc, type: 2}
+  eyesBR: {fileID: 11400000, guid: 96df5cbc124c645d0b6e7efa3740be10, type: 2}
+  archTiles:
+  - {fileID: 11400000, guid: 868c2ffdbb6ef620aaef154899716d39, type: 2}
+  - {fileID: 11400000, guid: fa9ec93cfc496d890bb6304c5f8ec7af, type: 2}
+  - {fileID: 11400000, guid: 41b6e37c7dc609c7cb38ea35e4d833f1, type: 2}
+  - {fileID: 11400000, guid: 0c789f625592260eb9cdd6bf728799db, type: 2}
+  - {fileID: 11400000, guid: bf9ce31c683ee79df875f0ba303973f5, type: 2}
+  - {fileID: 11400000, guid: 32549b009af254e8086d755d88c39573, type: 2}
+  doorTop: {fileID: 0}
+  doorBottom: {fileID: 0}
+  decorDensity: 1
+  backgroundTiles:
+  - {fileID: 11400000, guid: fd3770cf1b513c59fa45b7c1fd9b9cd3, type: 2}
+  - {fileID: 11400000, guid: 9a2d9be403a58665494826356a097804, type: 2}
+  - {fileID: 11400000, guid: a165a414a1eb33c069b062972014d035, type: 2}
+  - {fileID: 11400000, guid: 7f1c43286e472832082378ec74ad78e5, type: 2}
+  - {fileID: 11400000, guid: fa22469c8706e90969d52999c2c37fbc, type: 2}
+  - {fileID: 11400000, guid: 90b8dcfcf1e0d767ba865feb0a984d53, type: 2}
+  - {fileID: 11400000, guid: 672136f005cadb1e89e4782838f1f3a3, type: 2}
+  - {fileID: 11400000, guid: 38cfab293d28d57f7a22b489eb8c741b, type: 2}
+  - {fileID: 11400000, guid: f26ec6d71bee3c8248f488ffdb8fdcc1, type: 2}
+  - {fileID: 11400000, guid: 5fd2ff0fa00ef8a02b1f344e6e6cefd7, type: 2}
+  - {fileID: 11400000, guid: 5729c376b7472fe71a64146ce7787c79, type: 2}
+  - {fileID: 11400000, guid: a857f65aaf477e0fe83f0875ad931184, type: 2}
+  - {fileID: 11400000, guid: 34126c6acc9977b2db5939c19cc69473, type: 2}
+  - {fileID: 11400000, guid: a1a001c67047aeda59894a760301bf8b, type: 2}
+  backgroundPlain: {fileID: 11400000, guid: 58df559986de2bc8a9923e9b808ed37c, type: 2}
+  backgroundPlainChance: 0.45
+  gridCols: 5
+  gridRows: 4
+  roomW: 24
+  roomH: 16
+  wall: 2
+  shapeVariety: 0.9
+  mergeChance: 0.35
+  maxMergeSpan: 3
+  doorHeight: 4
+  shaftWidth: 4
+  climbStep: 3
+  sideRoomChance: 0.5
+  weightNormal: 5
+  weightTrap: 2
+  weightHall: 2
+  weightTreasure: 1.5
+  sideRoomTreasureChance: 0.5
+  platformsPerRoom: {x: 1, y: 3}
+  platformLength: {x: 3, y: 5}
+  roomPrefabs: []
+  prefabChance: 0.3
+  floorProps: []
+  ceilingProps: []
+  wallProps: []
+  propsPerRoom: {x: 0, y: 3}
+  enemyPrefabs: []
+  enemiesPerRoom: {x: 0, y: 2}
+  player: {fileID: 0}
+  exitMarker: {fileID: 0}
+  ensureSolvable: 1
+  maxAttempts: 12
+  randomSeed: 1
+  seed: 0
+  generateOnStart: 1
+  bossMarker: {fileID: 0}
+  arenaEntryZone:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  arenaFightBounds:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  arenaEntryGate:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  arenaExitGate:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  maxJumpUp: 4
+  maxJumpAcross: 6
+  extraDoors: {x: 1, y: 2}
+  trapGrowth: 1.65
 --- !u!1 &582386912
 GameObject:
   m_ObjectHideFlags: 0
