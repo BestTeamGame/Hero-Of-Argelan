@@ -1,366 +1,372 @@
-
-using Project.Scripts;
 using Project.Scripts.PlayerScripts;
 using UnityEngine;
 using UnityEngine.UI;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
-public class ReaperBoss : Enemy
+namespace Project.Scripts.Enemies
 {
-    [Header("Movement")]
-    public float moveSpeed = 1.5f;
-    public float detectionDistance = 10f;
-    public float attackDistance = 2f;
-
-    [Header("Ground Check")]
-    public Transform groundCheck;
-    public LayerMask groundLayer;
-    public float groundCheckDistance = 0.3f;
-    public float edgeCheckDistance = 0.3f;
-    public float wallCheckDistance = 0.2f;
-
-    [Header("Attack")]
-    public int attackDamage = 40;
-    public float attackCooldown = 2f;
-
-    [Header("References")]
-    public PlayerContext playerContext;
-    public Animator animator;
-    public Slider healthSlider;
-
-    [Header("Boss Settings")]
-    public float hurtDuration = 0.5f;
-    public float destroyDelay = 2f;
-
-    private Rigidbody2D rb;
-    private Collider2D bodyCollider;
-
-    private Transform player;
-
-    private float attackTimer;
-    private bool isAttacking;
-    private bool isHurt;
-
-    private int facingDirection = 1;
-
-    protected override void Start()
+    [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
+    public class ReaperBoss : Enemy
     {
-        base.Start();
+        private static readonly int IsWalking = Animator.StringToHash("IsWalking");
+        private static readonly int Attack1 = Animator.StringToHash("Attack");
+        private static readonly int Hurt = Animator.StringToHash("Hurt");
+        private static readonly int Death = Animator.StringToHash("Death");
 
-        rb = GetComponent<Rigidbody2D>();
-        bodyCollider = GetComponent<Collider2D>();
+        [Header("Movement")]
+        public float moveSpeed = 1.5f;
+        public float detectionDistance = 10f;
+        public float attackDistance = 2f;
 
-        if (animator == null)
-            animator = GetComponentInChildren<Animator>();
+        [Header("Ground Check")]
+        public Transform groundCheck;
+        public LayerMask groundLayer;
+        public float groundCheckDistance = 0.3f;
+        public float edgeCheckDistance = 0.3f;
+        public float wallCheckDistance = 0.2f;
 
-        if (playerContext == null)
-            playerContext = FindFirstObjectByType<PlayerContext>();
+        [Header("Attack")]
+        public int attackDamage = 40;
+        public float attackCooldown = 2f;
 
-        if (playerContext != null)
-            player = playerContext.transform;
+        [Header("References")]
+        public PlayerContext playerContext;
+        public Animator animator;
+        public Slider healthSlider;
 
-        rb.bodyType = RigidbodyType2D.Dynamic;
-        rb.freezeRotation = true;
+        [Header("Boss Settings")]
+        public float hurtDuration = 0.5f;
+        public float destroyDelay = 2f;
 
-        UpdateHealthBar();
-    }
+        private Rigidbody2D rb;
+        private Collider2D bodyCollider;
 
-    private void Update()
-    {
-        if (isDead)
-            return;
+        private Transform player;
 
-        if (playerContext == null || player == null || animator == null)
+        private float attackTimer;
+        private bool isAttacking;
+        private bool isHurt;
+
+        private int facingDirection = 1;
+
+        protected override void Start()
         {
-            StopHorizontalMovement();
-            SetWalkingAnimation(false);
-            return;
+            base.Start();
+
+            rb = GetComponent<Rigidbody2D>();
+            bodyCollider = GetComponent<Collider2D>();
+
+            if (!animator)
+                animator = GetComponentInChildren<Animator>();
+
+            if (!playerContext)
+                playerContext = FindAnyObjectByType<PlayerContext>();
+
+            if (playerContext)
+                player = playerContext.transform;
+
+            rb.bodyType = RigidbodyType2D.Dynamic;
+            rb.freezeRotation = true;
+
+            UpdateHealthBar();
         }
 
-        attackTimer -= Time.deltaTime;
-
-        if (isHurt || isAttacking)
-            return;
-
-        float distance = Vector2.Distance(
-            transform.position,
-            player.position
-        );
-
-        if (distance > detectionDistance)
+        private void Update()
         {
-            StopHorizontalMovement();
-            SetWalkingAnimation(false);
-            return;
+            if (isDead)
+                return;
+
+            if (!playerContext || !player || !animator)
+            {
+                StopHorizontalMovement();
+                SetWalkingAnimation(false);
+                return;
+            }
+
+            attackTimer -= Time.deltaTime;
+
+            if (isHurt || isAttacking)
+                return;
+
+            float distance = Vector2.Distance(
+                transform.position,
+                player.position
+            );
+
+            if (distance > detectionDistance)
+            {
+                StopHorizontalMovement();
+                SetWalkingAnimation(false);
+                return;
+            }
+
+            // пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ.
+            if (!IsPlayerOnReachableHeight(player))
+            {
+                StopHorizontalMovement();
+                SetWalkingAnimation(false);
+                return;
+            }
+
+            FacePlayer();
+
+            if (distance <= attackDistance)
+            {
+                StopHorizontalMovement();
+                Attack();
+            }
+            else
+            {
+                MoveToPlayer();
+            }
         }
 
-        // Жнец не преследует игрока на другой высоте.
-        if (!IsPlayerOnReachableHeight(player))
+        private void FixedUpdate()
         {
-            StopHorizontalMovement();
-            SetWalkingAnimation(false);
-            return;
+            if (isDead || !rb)
+                return;
+
+            if (isAttacking || isHurt || !player)
+            {
+                StopHorizontalMovement();
+                return;
+            }
+
+            float distance = Vector2.Distance(
+                transform.position,
+                player.position
+            );
+
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+            if (distance > detectionDistance ||
+                distance <= attackDistance ||
+                !IsPlayerOnReachableHeight(player) ||
+                !IsGroundAhead() ||
+                IsWallAhead())
+            {
+                StopHorizontalMovement();
+            }
         }
 
-        FacePlayer();
-
-        if (distance <= attackDistance)
+        private void MoveToPlayer()
         {
-            StopHorizontalMovement();
-            Attack();
-        }
-        else
-        {
-            MoveToPlayer();
-        }
-    }
+            // пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ.
+            if (!IsGroundAhead() || IsWallAhead())
+            {
+                StopHorizontalMovement();
+                SetWalkingAnimation(false);
+                return;
+            }
 
-    private void FixedUpdate()
-    {
-        if (isDead || rb == null)
-            return;
+            if (rb)
+            {
+                rb.linearVelocity = new Vector2(
+                    facingDirection * moveSpeed,
+                    rb.linearVelocity.y
+                );
+            }
 
-        if (isAttacking || isHurt || player == null)
-        {
-            StopHorizontalMovement();
-            return;
+            SetWalkingAnimation(true);
         }
 
-        float distance = Vector2.Distance(
-            transform.position,
-            player.position
-        );
-
-        // Проверяем высоту, расстояние и препятствия перед движением.
-        if (distance > detectionDistance ||
-            distance <= attackDistance ||
-            !IsPlayerOnReachableHeight(player) ||
-            !IsGroundAhead() ||
-            IsWallAhead())
+        private void FacePlayer()
         {
-            StopHorizontalMovement();
-        }
-    }
+            float directionX = player.position.x - transform.position.x;
 
-    private void MoveToPlayer()
-    {
-        // Не позволяем боссу сходить с края или идти сквозь стену.
-        if (!IsGroundAhead() || IsWallAhead())
-        {
-            StopHorizontalMovement();
-            SetWalkingAnimation(false);
-            return;
+            if (directionX > 0.05f)
+                facingDirection = 1;
+            else if (directionX < -0.05f)
+                facingDirection = -1;
+
+            Vector3 scale = transform.localScale;
+            scale.x = Mathf.Abs(scale.x) * facingDirection;
+            transform.localScale = scale;
         }
 
-        if (rb != null)
+        private bool IsGroundAhead()
         {
+            if (!groundCheck)
+                return true;
+
+            Vector2 origin = (Vector2)groundCheck.position +
+                             Vector2.right * (facingDirection * edgeCheckDistance);
+
+            RaycastHit2D hit = Physics2D.Raycast(
+                origin,
+                Vector2.down,
+                groundCheckDistance,
+                groundLayer
+            );
+
+            return hit.collider;
+        }
+
+        private bool IsWallAhead()
+        {
+            if (!bodyCollider)
+                return false;
+
+            Bounds bounds = bodyCollider.bounds;
+
+            Vector2 origin = new Vector2(
+                bounds.center.x,
+                bounds.center.y
+            );
+
+            RaycastHit2D hit = Physics2D.Raycast(
+                origin,
+                Vector2.right * facingDirection,
+                bounds.extents.x + wallCheckDistance,
+                groundLayer
+            );
+
+            return hit.collider;
+        }
+
+        private void StopHorizontalMovement()
+        {
+            if (!rb)
+                return;
+
             rb.linearVelocity = new Vector2(
-                facingDirection * moveSpeed,
+                0f,
                 rb.linearVelocity.y
             );
         }
 
-        SetWalkingAnimation(true);
-    }
-
-    private void FacePlayer()
-    {
-        float directionX = player.position.x - transform.position.x;
-
-        if (directionX > 0.05f)
-            facingDirection = 1;
-        else if (directionX < -0.05f)
-            facingDirection = -1;
-
-        Vector3 scale = transform.localScale;
-        scale.x = Mathf.Abs(scale.x) * facingDirection;
-        transform.localScale = scale;
-    }
-
-    private bool IsGroundAhead()
-    {
-        if (groundCheck == null)
-            return true;
-
-        Vector2 origin = (Vector2)groundCheck.position +
-            Vector2.right * facingDirection * edgeCheckDistance;
-
-        RaycastHit2D hit = Physics2D.Raycast(
-            origin,
-            Vector2.down,
-            groundCheckDistance,
-            groundLayer
-        );
-
-        return hit.collider != null;
-    }
-
-    private bool IsWallAhead()
-    {
-        if (bodyCollider == null)
-            return false;
-
-        Bounds bounds = bodyCollider.bounds;
-
-        Vector2 origin = new Vector2(
-            bounds.center.x,
-            bounds.center.y
-        );
-
-        RaycastHit2D hit = Physics2D.Raycast(
-            origin,
-            Vector2.right * facingDirection,
-            bounds.extents.x + wallCheckDistance,
-            groundLayer
-        );
-
-        return hit.collider != null;
-    }
-
-    private void StopHorizontalMovement()
-    {
-        if (rb == null)
-            return;
-
-        rb.linearVelocity = new Vector2(
-            0f,
-            rb.linearVelocity.y
-        );
-    }
-
-    private void SetWalkingAnimation(bool walking)
-    {
-        if (animator == null)
-            return;
-
-        animator.SetBool("IsWalking", walking);
-    }
-
-    private void Attack()
-    {
-        if (attackTimer > 0f)
-            return;
-
-        attackTimer = attackCooldown;
-        isAttacking = true;
-
-        StopHorizontalMovement();
-        SetWalkingAnimation(false);
-
-        animator.SetTrigger("Attack");
-    }
-
-    public override void TakeDamage(int damage)
-    {
-        if (isDead)
-            return;
-
-        base.TakeDamage(damage);
-
-        UpdateHealthBar();
-
-        if (isDead)
-            return;
-
-        isHurt = true;
-        isAttacking = false;
-
-        StopHorizontalMovement();
-        CancelInvoke(nameof(EndHurt));
-
-        SetWalkingAnimation(false);
-        animator.SetTrigger("Hurt");
-
-        Invoke(nameof(EndHurt), hurtDuration);
-    }
-
-    private void EndHurt()
-    {
-        if (isDead)
-            return;
-
-        isHurt = false;
-    }
-
-    protected override void Die()
-    {
-        if (isDead)
-            return;
-
-        isDead = true;
-        isAttacking = false;
-        isHurt = false;
-
-        CancelInvoke(nameof(EndHurt));
-        StopHorizontalMovement();
-
-        if (rb != null)
-            rb.simulated = false;
-
-        SetWalkingAnimation(false);
-
-        if (healthSlider != null)
-            healthSlider.value = 0;
-
-        if (animator != null)
-            animator.SetTrigger("Death");
-
-        Destroy(gameObject, destroyDelay);
-    }
-
-    // Animation Event в конце анимации атаки.
-    public void FinishAttack()
-    {
-        isAttacking = false;
-    }
-
-    // Animation Event в кадре попадания оружия.
-    public void DealDamage()
-    {
-        if (isDead || !isAttacking ||
-            playerContext == null || player == null)
-            return;
-
-        if (!IsPlayerOnReachableHeight(player))
-            return;
-
-        float distance = Vector2.Distance(
-            transform.position,
-            player.position
-        );
-
-        if (distance > attackDistance + 0.3f)
-            return;
-
-        PlayerHealth health = playerContext.Health;
-
-        if (health != null)
+        private void SetWalkingAnimation(bool walking)
         {
-            Debug.Log("Reaper наносит игроку урон: " + attackDamage);
-            health.TakeDamage(attackDamage);
+            if (!animator)
+                return;
+
+            animator.SetBool(IsWalking, walking);
         }
-        else
+
+        private void Attack()
         {
-            Debug.LogWarning("PlayerHealth не найден в PlayerContext!");
+            if (attackTimer > 0f)
+                return;
+
+            attackTimer = attackCooldown;
+            isAttacking = true;
+
+            StopHorizontalMovement();
+            SetWalkingAnimation(false);
+
+            animator.SetTrigger(Attack1);
         }
-    }
 
-    private bool IsPlayerOnReachableHeight(Transform target)
-    {
-        if (target == null)
-            return false;
+        public override void TakeDamage(int damage)
+        {
+            if (isDead)
+                return;
 
-        return Mathf.Abs(
-            target.position.y - transform.position.y
-        ) < 1.5f;
-    }
+            base.TakeDamage(damage);
 
-    private void UpdateHealthBar()
-    {
-        if (healthSlider == null)
-            return;
+            UpdateHealthBar();
 
-        healthSlider.maxValue = maxHealth;
-        healthSlider.value = currentHealth;
+            if (isDead)
+                return;
+
+            isHurt = true;
+            isAttacking = false;
+
+            StopHorizontalMovement();
+            CancelInvoke(nameof(EndHurt));
+
+            SetWalkingAnimation(false);
+            animator.SetTrigger(Hurt);
+
+            Invoke(nameof(EndHurt), hurtDuration);
+        }
+
+        private void EndHurt()
+        {
+            if (isDead)
+                return;
+
+            isHurt = false;
+        }
+
+        protected override void Die()
+        {
+            if (isDead)
+                return;
+
+            isDead = true;
+            isAttacking = false;
+            isHurt = false;
+
+            CancelInvoke(nameof(EndHurt));
+            StopHorizontalMovement();
+
+            if (rb)
+                rb.simulated = false;
+
+            SetWalkingAnimation(false);
+
+            if (healthSlider)
+                healthSlider.value = 0;
+
+            if (animator)
+                animator.SetTrigger(Death);
+
+            Destroy(gameObject, destroyDelay);
+        }
+
+        // Animation Event пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ.
+        public void FinishAttack()
+        {
+            isAttacking = false;
+        }
+
+        // Animation Event пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ.
+        public void DealDamage()
+        {
+            if (isDead || !isAttacking ||
+                !playerContext || !player)
+                return;
+
+            if (!IsPlayerOnReachableHeight(player))
+                return;
+
+            float distance = Vector2.Distance(
+                transform.position,
+                player.position
+            );
+
+            if (distance > attackDistance + 0.3f)
+                return;
+
+            PlayerHealth health = playerContext.Health;
+
+            if (health)
+            {
+                Debug.Log("Reaper пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ: " + attackDamage);
+                health.TakeDamage(attackDamage);
+            }
+            else
+            {
+                Debug.LogWarning("PlayerHealth пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ PlayerContext!");
+            }
+        }
+
+        private new bool IsPlayerOnReachableHeight(Transform target)
+        {
+            if (!target)
+                return false;
+
+            return Mathf.Abs(
+                target.position.y - transform.position.y
+            ) < 1.5f;
+        }
+
+        private void UpdateHealthBar()
+        {
+            if (!healthSlider)
+                return;
+
+            healthSlider.maxValue = maxHealth;
+            healthSlider.value = currentHealth;
+        }
     }
 }

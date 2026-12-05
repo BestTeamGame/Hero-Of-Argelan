@@ -1,4 +1,5 @@
 using Project.Scripts.Combat;
+using Project.Scripts.Enemies;
 using UnityEngine;
 
 namespace Project.Scripts.Items.Weapons.Melee

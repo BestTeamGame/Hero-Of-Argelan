@@ -10,8 +10,8 @@ namespace Project.Scripts.PlayerScripts
     {
         private sealed class ActiveModifier
         {
-            public StatModifier Modifier;
-            public Coroutine Expiration;
+            public StatModifier modifier;
+            public Coroutine expiration;
         }
 
         private readonly Dictionary<StatType, ActiveModifier> activeModifiers = new();
@@ -32,9 +32,9 @@ namespace Project.Scripts.PlayerScripts
             StatModifier modifier = new(stat, value);
             stats.AddModifier(modifier);
 
-            ActiveModifier activeModifier = new() { Modifier = modifier };
+            ActiveModifier activeModifier = new() { modifier = modifier };
             activeModifiers.Add(stat, activeModifier);
-            activeModifier.Expiration = StartCoroutine(
+            activeModifier.expiration = StartCoroutine(
                 RemoveAfter(stat, activeModifier, duration));
         }
 
@@ -48,7 +48,7 @@ namespace Project.Scripts.PlayerScripts
             if (activeModifiers.TryGetValue(stat, out ActiveModifier current) &&
                 current == activeModifier)
             {
-                stats.RemoveModifier(activeModifier.Modifier);
+                stats.RemoveModifier(activeModifier.modifier);
                 activeModifiers.Remove(stat);
             }
         }
@@ -58,10 +58,10 @@ namespace Project.Scripts.PlayerScripts
             if (!activeModifiers.TryGetValue(stat, out ActiveModifier activeModifier))
                 return;
 
-            if (activeModifier.Expiration != null)
-                StopCoroutine(activeModifier.Expiration);
+            if (activeModifier.expiration != null)
+                StopCoroutine(activeModifier.expiration);
 
-            stats.RemoveModifier(activeModifier.Modifier);
+            stats.RemoveModifier(activeModifier.modifier);
             activeModifiers.Remove(stat);
         }
 
@@ -71,7 +71,7 @@ namespace Project.Scripts.PlayerScripts
                 return;
 
             foreach (ActiveModifier activeModifier in activeModifiers.Values)
-                stats.RemoveModifier(activeModifier.Modifier);
+                stats.RemoveModifier(activeModifier.modifier);
 
             activeModifiers.Clear();
         }

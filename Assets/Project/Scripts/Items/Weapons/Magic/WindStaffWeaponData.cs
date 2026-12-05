@@ -25,8 +25,8 @@ namespace Project.Scripts.Items.Weapons.Magic
 
         public override bool CanUse(PlayerContext context)
         {
-            return flightFrames != null && flightFrames.Length > 0 &&
-                   impactFrames != null && impactFrames.Length > 0 &&
+            return flightFrames is { Length: > 0 } &&
+                   impactFrames is { Length: > 0 } &&
                    base.CanUse(context);
         }
 
@@ -43,9 +43,14 @@ namespace Project.Scripts.Items.Weapons.Magic
                 direction = Vector2.right;
 
             Vector2 spawnPosition = (Vector2)context.Origin.position + direction * 0.35f;
-            GameObject projectileObject = new("WindSlash");
-            projectileObject.transform.position = spawnPosition;
-            projectileObject.transform.localScale = Vector3.one * projectileScale;
+            GameObject projectileObject = new("WindSlash")
+            {
+                transform =
+                {
+                    position = spawnPosition,
+                    localScale = Vector3.one * projectileScale
+                }
+            };
 
             WindSlashProjectile projectile =
                 projectileObject.AddComponent<WindSlashProjectile>();

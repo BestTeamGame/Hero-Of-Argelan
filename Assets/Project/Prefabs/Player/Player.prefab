@@ -180,7 +180,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 5b1fbcde4d6d0144a8694b51944df9f9, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -358,6 +358,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.PlayerScripts.PlayerMana
   currentMana: 0
+  manaRegenerationPerSecond: 1.5
 --- !u!114 &7842429414785023289
 MonoBehaviour:
   m_ObjectHideFlags: 0

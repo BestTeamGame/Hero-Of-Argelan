@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Project.Scripts.Stats;
 using UnityEngine;
 
 namespace Project.Scripts.Inventory.Items

@@ -12670,18 +12670,18 @@ PrefabInstance:
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: activeSkill
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 9d2075a3ae0947879f985ed935239ef1, type: 2}
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: weaponSlot1
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: c1adbc8a45044681b66e2a24c5e72d37, type: 2}
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: weaponSlot2
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 3a9de628f2b143cf8d7d9dfe39017bb3, type: 2}
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: keyItems.Array.size
-      value: 5
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: 'keyItems.Array.data[0]'
@@ -12696,6 +12696,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 48437b83430ecb940b7d5441b6b5939b, type: 2}
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: 'keyItems.Array.data[7]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 48437b83430ecb940b7d5441b6b5939b, type: 2}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: 'keyItems.Array.data[8]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 48437b83430ecb940b7d5441b6b5939b, type: 2}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: 'keyItems.Array.data[9]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 48437b83430ecb940b7d5441b6b5939b, type: 2}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: 'artifacts.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: d2d9704edbc4f724187aa7f822e719b1, type: 2}
@@ -12703,9 +12715,37 @@ PrefabInstance:
       propertyPath: 'artifacts.Array.data[1]'
       value: 
       objectReference: {fileID: 11400000, guid: 115182821e23ad04a98f993cc6ae6af3, type: 2}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: 'keyItems.Array.data[10]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 48437b83430ecb940b7d5441b6b5939b, type: 2}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: 'keyItems.Array.data[11]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 48437b83430ecb940b7d5441b6b5939b, type: 2}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: 'keyItems.Array.data[12]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 48437b83430ecb940b7d5441b6b5939b, type: 2}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: 'keyItems.Array.data[13]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 48437b83430ecb940b7d5441b6b5939b, type: 2}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: 'keyItems.Array.data[14]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 48437b83430ecb940b7d5441b6b5939b, type: 2}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: 'keyItems.Array.data[15]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 48437b83430ecb940b7d5441b6b5939b, type: 2}
     - target: {fileID: 3128657516402884575, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 3284966986954769631, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: manaRegenerationPerSecond
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 7512026019566908471, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: m_LocalPosition.x

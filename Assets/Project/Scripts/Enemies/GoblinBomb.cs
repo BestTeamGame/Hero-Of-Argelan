@@ -1,281 +1,294 @@
-
 using System.Collections.Generic;
-using Project.Scripts;
 using Project.Scripts.PlayerScripts;
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
-public class GoblinBomb : MonoBehaviour
+namespace Project.Scripts.Enemies
 {
-    [Header("Урон")]
-    public int damage = 25;
-    public float explosionRadius = 1.5f;
-
-    [Header("Полёт")]
-    public float throwForce = 7f;
-    public float arcHeight = 3f;
-    public float gravityScale = 1.2f;
-
-    [Tooltip("Случайное отклонение точки приземления по горизонтали")]
-    public float horizontalAccuracy = 1.2f;
-
-    [Tooltip("Случайное отклонение точки приземления по высоте")]
-    public float verticalAccuracy = 0.4f;
-
-    [Header("Взрыв")]
-    public float explosionDuration = 0.6f;
-    public Animator animator;
-
-    private Rigidbody2D rb;
-    private GoblinEnemy owner;
-
-    private bool exploded;
-    private bool damageApplied;
-
-    private void Awake()
+    [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
+    public class GoblinBomb : MonoBehaviour
     {
-        rb = GetComponent<Rigidbody2D>();
+        private static readonly int Explode1 = Animator.StringToHash("Explode");
 
-        if (animator == null)
-            animator = GetComponent<Animator>();
-    }
+        [Header("пїЅпїЅпїЅпїЅ")]
+        public int damage = 25;
+        public float explosionRadius = 1.5f;
 
-    public void SetTarget(Transform target, GoblinEnemy goblin)
-    {
-        owner = goblin;
+        [Header("пїЅпїЅпїЅпїЅ")]
+        public float throwForce = 7f;
+        public float arcHeight = 3f;
+        public float gravityScale = 1.2f;
 
-        if (target == null || rb == null)
-            return;
+        [Tooltip("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
+        public float horizontalAccuracy = 1.2f;
 
-        exploded = false;
-        damageApplied = false;
+        [Tooltip("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ")]
+        public float verticalAccuracy = 0.4f;
 
-        rb.bodyType = RigidbodyType2D.Dynamic;
-        rb.simulated = true;
-        rb.gravityScale = gravityScale;
-        rb.linearDamping = 0f;
-        rb.angularDamping = 0f;
-        rb.linearVelocity = Vector2.zero;
+        [Header("пїЅпїЅпїЅпїЅпїЅ")]
+        public float explosionDuration = 0.6f;
+        public Animator animator;
 
-        IgnoreOwnerCollisions();
-        IgnorePlayerCollisions(target);
+        private Rigidbody2D rb;
+        private GoblinEnemy owner;
+        private readonly List<Collider2D> overlapResults =
+            new List<Collider2D>(16);
 
-        // Запоминаем положение игрока только в момент броска.
-        Vector2 start = transform.position;
-        Vector2 end = target.position;
+        private bool exploded;
+        private bool damageApplied;
 
-        // Добавляем погрешность точки приземления.
-        end.x += Random.Range(
-            -horizontalAccuracy,
-            horizontalAccuracy
-        );
-
-        end.y += Random.Range(
-            -verticalAccuracy,
-            verticalAccuracy
-        );
-
-        // Вычисляем траекторию один раз.
-        float gravity = Mathf.Abs(
-            Physics2D.gravity.y * rb.gravityScale
-        );
-
-        gravity = Mathf.Max(gravity, 0.1f);
-
-        float highestPoint = Mathf.Max(start.y, end.y) + arcHeight;
-
-        float heightUp = Mathf.Max(highestPoint - start.y, 0.1f);
-        float heightDown = Mathf.Max(highestPoint - end.y, 0.1f);
-
-        float velocityY = Mathf.Sqrt(2f * gravity * heightUp);
-        float timeUp = velocityY / gravity;
-        float timeDown = Mathf.Sqrt(2f * heightDown / gravity);
-        float flightTime = timeUp + timeDown;
-
-        // Рассчитываем горизонтальную скорость.
-        float velocityX = (end.x - start.x) / flightTime;
-
-        velocityX += Random.Range(-0.6f, 0.6f);
-
-        rb.linearVelocity = new Vector2(velocityX, velocityY);
-
-        // Разворачиваем спрайт в сторону броска.
-        Vector3 scale = transform.localScale;
-        scale.x = Mathf.Abs(scale.x) * Mathf.Sign(velocityX);
-        transform.localScale = scale;
-    }
-
-    private void IgnoreOwnerCollisions()
-    {
-        if (owner == null)
-            return;
-
-        Collider2D[] bombColliders =
-            GetComponentsInChildren<Collider2D>();
-
-        Collider2D[] ownerColliders =
-            owner.GetComponentsInChildren<Collider2D>();
-
-        foreach (Collider2D bombCol in bombColliders)
+        private void Awake()
         {
-            foreach (Collider2D ownerCol in ownerColliders)
-            {
-                if (bombCol != null && ownerCol != null)
-                {
-                    Physics2D.IgnoreCollision(
-                        bombCol, ownerCol, true
-                    );
-                }
-            }
+            rb = GetComponent<Rigidbody2D>();
+
+            if (!animator)
+                animator = GetComponent<Animator>();
         }
-    }
 
-    private void IgnorePlayerCollisions(Transform target)
-    {
-        if (target == null)
-            return;
-
-        PlayerContext context =
-            target.GetComponentInParent<PlayerContext>();
-
-        if (context == null)
-            context = target.GetComponentInChildren<PlayerContext>();
-
-        if (context == null)
-            return;
-
-        Collider2D[] bombColliders =
-            GetComponentsInChildren<Collider2D>();
-
-        Collider2D[] playerColliders =
-            context.GetComponentsInChildren<Collider2D>();
-
-        foreach (Collider2D bombCol in bombColliders)
+        public void SetTarget(Transform target, GoblinEnemy goblin)
         {
-            foreach (Collider2D playerCol in playerColliders)
-            {
-                if (bombCol != null && playerCol != null)
-                {
-                    Physics2D.IgnoreCollision(
-                        bombCol, playerCol, true
-                    );
-                }
-            }
-        }
-    }
+            owner = goblin;
 
-    private PlayerContext GetPlayerContext(Collider2D other)
-    {
-        if (other == null)
-            return null;
+            if (!target || !rb)
+                return;
 
-        PlayerContext context =
-            other.GetComponentInParent<PlayerContext>();
+            exploded = false;
+            damageApplied = false;
 
-        if (context == null)
-            context = other.GetComponentInChildren<PlayerContext>();
-
-        return context;
-    }
-
-    private bool IsPlayer(Collider2D other)
-    {
-        return GetPlayerContext(other) != null ||
-               (other != null && other.CompareTag("Player"));
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        HandleCollision(collision.collider);
-    }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        HandleCollision(other);
-    }
-
-    private void HandleCollision(Collider2D other)
-    {
-        if (exploded || other == null)
-            return;
-
-        // При касании игрока не взрываем бомбу.
-        if (IsPlayer(other))
-            return;
-
-        // Игнорируем столкновения с гоблином.
-        if (owner != null &&
-            other.GetComponentInParent<GoblinEnemy>() == owner)
-            return;
-
-        Explode();
-    }
-
-    private void Explode()
-    {
-        if (exploded)
-            return;
-
-        exploded = true;
-
-        if (rb != null)
-        {
+            rb.bodyType = RigidbodyType2D.Dynamic;
+            rb.simulated = true;
+            rb.gravityScale = gravityScale;
+            rb.linearDamping = 0f;
+            rb.angularDamping = 0f;
             rb.linearVelocity = Vector2.zero;
-            rb.angularVelocity = 0f;
-            rb.simulated = false;
+
+            IgnoreOwnerCollisions();
+            IgnorePlayerCollisions(target);
+
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ.
+            Vector2 start = transform.position;
+            Vector2 end = target.position;
+
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+            end.x += Random.Range(
+                -horizontalAccuracy,
+                horizontalAccuracy
+            );
+
+            end.y += Random.Range(
+                -verticalAccuracy,
+                verticalAccuracy
+            );
+
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ.
+            float gravity = Mathf.Abs(
+                Physics2D.gravity.y * rb.gravityScale
+            );
+
+            gravity = Mathf.Max(gravity, 0.1f);
+
+            float highestPoint = Mathf.Max(start.y, end.y) + arcHeight;
+
+            float heightUp = Mathf.Max(highestPoint - start.y, 0.1f);
+            float heightDown = Mathf.Max(highestPoint - end.y, 0.1f);
+
+            float velocityY = Mathf.Sqrt(2f * gravity * heightUp);
+            float timeUp = velocityY / gravity;
+            float timeDown = Mathf.Sqrt(2f * heightDown / gravity);
+            float flightTime = timeUp + timeDown;
+
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+            float velocityX = (end.x - start.x) / flightTime;
+
+            velocityX += Random.Range(-0.6f, 0.6f);
+
+            rb.linearVelocity = new Vector2(velocityX, velocityY);
+
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ.
+            Vector3 scale = transform.localScale;
+            scale.x = Mathf.Abs(scale.x) * Mathf.Sign(velocityX);
+            transform.localScale = scale;
         }
 
-        Collider2D[] colliders =
-            GetComponentsInChildren<Collider2D>();
-
-        foreach (Collider2D col in colliders)
+        private void IgnoreOwnerCollisions()
         {
-            col.enabled = false;
-        }
+            if (!owner)
+                return;
 
-        if (animator != null)
-            animator.SetTrigger("Explode");
+            Collider2D[] bombColliders =
+                GetComponentsInChildren<Collider2D>();
 
-        // Уничтожаем бомбу после завершения анимации.
-        Destroy(gameObject, explosionDuration);
-    }
+            Collider2D[] ownerColliders =
+                owner.GetComponentsInChildren<Collider2D>();
 
-    public void DealExplosionDamage()
-    {
-        if (!exploded || damageApplied)
-            return;
-
-        damageApplied = true;
-
-        Collider2D[] hits = Physics2D.OverlapCircleAll(
-            transform.position,
-            explosionRadius
-        );
-
-        HashSet<PlayerContext> damagedPlayers =
-            new HashSet<PlayerContext>();
-
-        foreach (Collider2D hit in hits)
-        {
-            if (hit == null)
-                continue;
-
-            PlayerContext context = GetPlayerContext(hit);
-
-            if (context == null)
-                continue;
-
-            if (context.Health != null &&
-                damagedPlayers.Add(context))
+            foreach (Collider2D bombCol in bombColliders)
             {
-                context.Health.TakeDamage(damage);
+                foreach (Collider2D ownerCol in ownerColliders)
+                {
+                    if (bombCol && ownerCol)
+                    {
+                        Physics2D.IgnoreCollision(
+                            bombCol, ownerCol, true
+                        );
+                    }
+                }
             }
         }
-    }
 
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, explosionRadius);
+        private void IgnorePlayerCollisions(Transform target)
+        {
+            if (!target)
+                return;
+
+            PlayerContext context =
+                target.GetComponentInParent<PlayerContext>();
+
+            if (!context)
+                context = target.GetComponentInChildren<PlayerContext>();
+
+            if (!context)
+                return;
+
+            Collider2D[] bombColliders =
+                GetComponentsInChildren<Collider2D>();
+
+            Collider2D[] playerColliders =
+                context.GetComponentsInChildren<Collider2D>();
+
+            foreach (Collider2D bombCol in bombColliders)
+            {
+                foreach (Collider2D playerCol in playerColliders)
+                {
+                    if (bombCol && playerCol)
+                    {
+                        Physics2D.IgnoreCollision(
+                            bombCol, playerCol, true
+                        );
+                    }
+                }
+            }
+        }
+
+        private PlayerContext GetPlayerContext(Collider2D other)
+        {
+            if (!other)
+                return null;
+
+            PlayerContext context =
+                other.GetComponentInParent<PlayerContext>();
+
+            if (!context)
+                context = other.GetComponentInChildren<PlayerContext>();
+
+            return context;
+        }
+
+        private bool IsPlayer(Collider2D other)
+        {
+            return GetPlayerContext(other) ||
+                   (other && other.CompareTag("Player"));
+        }
+
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            HandleCollision(collision.collider);
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            HandleCollision(other);
+        }
+
+        private void HandleCollision(Collider2D other)
+        {
+            if (exploded || !other)
+                return;
+
+            // пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ.
+            if (IsPlayer(other))
+                return;
+
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+            if (owner &&
+                other.GetComponentInParent<GoblinEnemy>() == owner)
+                return;
+
+            Explode();
+        }
+
+        private void Explode()
+        {
+            if (exploded)
+                return;
+
+            exploded = true;
+
+            if (rb)
+            {
+                rb.linearVelocity = Vector2.zero;
+                rb.angularVelocity = 0f;
+                rb.simulated = false;
+            }
+
+            Collider2D[] colliders =
+                GetComponentsInChildren<Collider2D>();
+
+            foreach (Collider2D col in colliders)
+            {
+                col.enabled = false;
+            }
+
+            if (animator)
+                animator.SetTrigger(Explode1);
+
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+            Destroy(gameObject, explosionDuration);
+        }
+
+        public void DealExplosionDamage()
+        {
+            if (!exploded || damageApplied)
+                return;
+
+            damageApplied = true;
+
+            overlapResults.Clear();
+
+            ContactFilter2D contactFilter = new ContactFilter2D();
+            contactFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
+
+            int hitCount = Physics2D.OverlapCircle(
+                transform.position,
+                explosionRadius,
+                contactFilter,
+                overlapResults
+            );
+
+            HashSet<PlayerContext> damagedPlayers =
+                new HashSet<PlayerContext>();
+
+            for (int i = 0; i < hitCount; i++)
+            {
+                Collider2D hit = overlapResults[i];
+                if (!hit)
+                    continue;
+
+                PlayerContext context = GetPlayerContext(hit);
+
+                if (!context)
+                    continue;
+
+                if (context.Health &&
+                    damagedPlayers.Add(context))
+                {
+                    context.Health.TakeDamage(damage);
+                }
+            }
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, explosionRadius);
+        }
     }
 }

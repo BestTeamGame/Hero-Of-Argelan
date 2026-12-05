@@ -10,6 +10,8 @@ namespace Project.Scripts.PlayerScripts
         private PlayerStats stats;
 
         [SerializeField] private float currentMana;
+        [SerializeField, Min(0f)] private float manaRegenerationPerSecond = 1f;
+        private float manaRegenerationAccumulator;
 
         public float CurrentMana => currentMana;
 
@@ -23,6 +25,26 @@ namespace Project.Scripts.PlayerScripts
             stats = GetComponent<PlayerStats>();
 
             currentMana = MaxMana;
+        }
+
+        private void Update()
+        {
+            if (manaRegenerationPerSecond <= 0f || currentMana >= MaxMana)
+            {
+                manaRegenerationAccumulator = 0f;
+                return;
+            }
+
+            manaRegenerationAccumulator +=
+                manaRegenerationPerSecond * Time.deltaTime;
+
+            int manaToRestore = Mathf.FloorToInt(
+                manaRegenerationAccumulator + 0.0001f);
+            if (manaToRestore <= 0)
+                return;
+
+            if (Restore(manaToRestore))
+                manaRegenerationAccumulator -= manaToRestore;
         }
 
         private void OnEnable()
