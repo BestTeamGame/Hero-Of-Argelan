@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a457a3b936af4d8da5710f62bc8eb328, type: 3}
+  m_Name: WindStaff
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Items.Weapons.Magic.WindStaffWeaponData
+  itemName: "\u041F\u043E\u0441\u043E\u0445 \u0432\u0435\u0442\u0440\u0430"
+  description: "\u0412\u044B\u043F\u0443\u0441\u043A\u0430\u0435\u0442 \u0440\u0430\u0437\u0440\u0435\u0437 \u0432\u0435\u0442\u0440\u0430, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u043F\u0440\u043E\u043D\u0437\u0430\u0435\u0442 \u0432\u0440\u0430\u0433\u043E\u0432 \u043D\u0430\u0441\u043A\u0432\u043E\u0437\u044C."
+  icon: {fileID: 21300000, guid: c479c0ffd96bc1a49b5e5966a493db47, type: 3}
+  statModifiers: []
+  itemEffects: []
+  baseDamage: 18
+  attackCooldown: 0.7
+  attackAnimationTrigger: MagicAttack
+  manaCost: 5
+  flightFrames:
+  - {fileID: 21300000, guid: 5faed7a0868fd4d4e8d912b1fa632ee8, type: 2}
+  - {fileID: 21300000, guid: 95de557c184cabf4e8d68885beeb6507, type: 2}
+  - {fileID: 21300000, guid: 09340f7de53a3f0419161ae852b47f24, type: 2}
+  - {fileID: 21300000, guid: 1165af4013887574ea25f817bd7d1c86, type: 2}
+  - {fileID: 21300000, guid: d0216428411b61c48a0960c81caa46f0, type: 2}
+  impactFrames:
+  - {fileID: 21300000, guid: 7c0268a21068c444a95c2cbd2ec28572, type: 2}
+  - {fileID: 21300000, guid: 025ca1acc231da44195f1da440c8c6fe, type: 2}
+  - {fileID: 21300000, guid: d513d0f1b275e2c47ac63b40d693256a, type: 2}
+  - {fileID: 21300000, guid: 7b6aec04bc82c254b920a77727da7dc0, type: 2}
+  - {fileID: 21300000, guid: 5407f8205a5727b48aa09ab2151e1b3f, type: 2}
+  projectileSpeed: 10
+  animationFrameDuration: 0.08
+  projectileLifetime: 4
+  projectileScale: 0.7
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 128

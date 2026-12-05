@@ -25,6 +25,7 @@ namespace Project.Scripts.Inventory.UI
         [SerializeField] private InputActionReference inventoryAction;
 
         private PlayerInventory inventory;
+        private PlayerHealth playerHealth;
         private bool isSubscribed;
         private bool isOpen;
 
@@ -50,6 +51,9 @@ namespace Project.Scripts.Inventory.UI
             }
             
             RefreshAll();
+
+            if (playerHealth && playerHealth.IsDead)
+                OnPlayerDied();
         }
 
         private void OnDisable()
@@ -84,12 +88,16 @@ namespace Project.Scripts.Inventory.UI
             Unsubscribe();
 
             inventory = playerInventory;
+            playerHealth = inventory.GetComponent<PlayerHealth>();
 
             if (!isActiveAndEnabled)
                 return;
 
             Subscribe();
             RefreshAll();
+
+            if (playerHealth && playerHealth.IsDead)
+                OnPlayerDied();
         }
         
         /// <summary>
@@ -98,6 +106,9 @@ namespace Project.Scripts.Inventory.UI
         /// <param name="context">Контекст.</param>
         private void OnInventoryPressed(InputAction.CallbackContext context)
         {
+            if (playerHealth && playerHealth.IsDead)
+                return;
+
             Toggle();
         }
         
@@ -106,6 +117,9 @@ namespace Project.Scripts.Inventory.UI
         /// </summary>
         public void Toggle()
         {
+            if (playerHealth && playerHealth.IsDead)
+                return;
+
             if (isOpen)
                 Close();
             else
@@ -117,7 +131,7 @@ namespace Project.Scripts.Inventory.UI
         /// </summary>
         public void Open()
         {
-            if (isOpen)
+            if (isOpen || (playerHealth && playerHealth.IsDead))
                 return;
 
             isOpen = true;
@@ -151,6 +165,10 @@ namespace Project.Scripts.Inventory.UI
             if (!inventory || isSubscribed)
                 return;
 
+            playerHealth = inventory.GetComponent<PlayerHealth>();
+            if (playerHealth)
+                playerHealth.Died += OnPlayerDied;
+
             inventory.EquipmentChanged += RefreshEquipment;
             inventory.ResourcesChanged += RefreshResources;
             inventory.KeyItemsChanged += RefreshKeyItems;
@@ -166,11 +184,27 @@ namespace Project.Scripts.Inventory.UI
             if (!inventory || !isSubscribed)
                 return;
 
+            if (playerHealth)
+                playerHealth.Died -= OnPlayerDied;
+
             inventory.EquipmentChanged -= RefreshEquipment;
             inventory.ResourcesChanged -= RefreshResources;
             inventory.KeyItemsChanged -= RefreshKeyItems;
 
             isSubscribed = false;
+        }
+
+        private void OnPlayerDied()
+        {
+            if (isOpen)
+            {
+                isOpen = false;
+                view.Close();
+                Time.timeScale = 1f;
+            }
+
+            if (inventoryAction)
+                inventoryAction.action.Disable();
         }
 
         /// <summary>
