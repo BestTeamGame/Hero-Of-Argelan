@@ -2115,8 +2115,32 @@ public class RoomLevelGenerator : MonoBehaviour
             if (y < 0) continue;
             var prefab = Pick(enemyPrefabs);
             if (prefab == null) continue;
-            Instantiate(prefab, Center(x, y) - Vector3.up * half.y, Quaternion.identity, spawned);
+            Vector3 floorPosition = Center(x, y) - Vector3.up * half.y;
+            GameObject enemy = Instantiate(prefab, floorPosition, Quaternion.identity, spawned);
+            PlaceColliderBottomOnFloor(enemy, floorPosition.y);
         }
+    }
+
+    // Aligns an enemy's lowest solid collider point with the floor surface.
+    // This supports prefabs whose root pivot is centered or whose colliders are offset.
+    void PlaceColliderBottomOnFloor(GameObject enemy, float floorY)
+    {
+        Collider2D[] colliders = enemy.GetComponentsInChildren<Collider2D>();
+        bool hasSolidCollider = false;
+        float lowestY = float.PositiveInfinity;
+
+        foreach (var col in colliders)
+        {
+            if (col == null || !col.enabled || col.isTrigger) continue;
+            lowestY = Mathf.Min(lowestY, col.bounds.min.y);
+            hasSolidCollider = true;
+        }
+
+        if (!hasSolidCollider) return;
+
+        Vector3 position = enemy.transform.position;
+        position.y += floorY - lowestY;
+        enemy.transform.position = position;
     }
 
     void PlaceMarkers()
