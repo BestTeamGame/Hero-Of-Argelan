@@ -373,6 +373,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.PlayerScripts.PlayerMovement
   baseMoveSpeed: 5
   jumpForce: 12
+  jumpReleaseMultiplier: 0.45
   groundCheck: {fileID: 3371303861596564760}
   groundCheckRadius: 0.15
   groundLayer:

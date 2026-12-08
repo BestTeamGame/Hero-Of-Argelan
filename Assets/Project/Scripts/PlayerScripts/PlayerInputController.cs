@@ -36,6 +36,7 @@ namespace Project.Scripts.PlayerScripts
             input.Player.Move.canceled += OnMove;
 
             input.Player.Jump.performed += OnJump;
+            input.Player.Jump.canceled += OnJumpReleased;
             
             input.Player.Interact.performed += OnInteract;
 
@@ -67,6 +68,7 @@ namespace Project.Scripts.PlayerScripts
             input.Player.Move.canceled -= OnMove;
 
             input.Player.Jump.performed -= OnJump;
+            input.Player.Jump.canceled -= OnJumpReleased;
 
             input.Player.Interact.performed -= OnInteract;
 
@@ -107,6 +109,11 @@ namespace Project.Scripts.PlayerScripts
         private void OnJump(InputAction.CallbackContext context)
         {
             movement.RequestJump();
+        }
+
+        private void OnJumpReleased(InputAction.CallbackContext context)
+        {
+            movement.ReleaseJump();
         }
 
         private void OnInteract(InputAction.CallbackContext context)

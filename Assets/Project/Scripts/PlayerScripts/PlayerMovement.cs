@@ -18,6 +18,9 @@ namespace Project.Scripts.PlayerScripts
         [SerializeField, Min(0f)]
         private float jumpForce = 12f;
 
+        [SerializeField, Range(0.1f, 1f)]
+        private float jumpReleaseMultiplier = 0.45f;
+
         [Header("Ground Check")]
         [SerializeField]
         private Transform groundCheck;
@@ -38,6 +41,8 @@ namespace Project.Scripts.PlayerScripts
         private float moveInput;
 
         private bool jumpRequested;
+        private bool jumpHeld;
+        private bool jumpCutRequested;
         private bool isGrounded;
         private bool facingRight = true;
 
@@ -70,6 +75,8 @@ namespace Project.Scripts.PlayerScripts
         {
             moveInput = 0f;
             jumpRequested = false;
+            jumpHeld = false;
+            jumpCutRequested = false;
             rigidbody.linearVelocity = new Vector2(
                 0f,
                 rigidbody.linearVelocity.y);
@@ -130,12 +137,30 @@ namespace Project.Scripts.PlayerScripts
                 return;
 
             jumpRequested = true;
+            jumpHeld = true;
+            jumpCutRequested = false;
+        }
+
+        public void ReleaseJump()
+        {
+            jumpHeld = false;
+
+            if (jumpRequested)
+            {
+                jumpCutRequested = true;
+                return;
+            }
+
+            if (!isGrounded && rigidbody.linearVelocity.y > 0f)
+                CutJumpShort();
         }
 
         public void Stop()
         {
             moveInput = 0f;
             jumpRequested = false;
+            jumpHeld = false;
+            jumpCutRequested = false;
 
             StopHorizontalMovement();
             UpdateMovementAnimation();
@@ -169,6 +194,22 @@ namespace Project.Scripts.PlayerScripts
             );
 
             isGrounded = false;
+
+            if (!jumpHeld || jumpCutRequested)
+                CutJumpShort();
+
+            jumpCutRequested = false;
+        }
+
+        private void CutJumpShort()
+        {
+            if (rigidbody.linearVelocity.y <= 0f)
+                return;
+
+            rigidbody.linearVelocity = new Vector2(
+                rigidbody.linearVelocity.x,
+                rigidbody.linearVelocity.y * jumpReleaseMultiplier
+            );
         }
 
         private void UpdateGrounded()
