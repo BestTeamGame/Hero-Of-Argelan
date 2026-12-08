@@ -987,6 +987,7 @@ GameObject:
   - component: {fileID: 2176177212181473750}
   - component: {fileID: 2930252213209632566}
   - component: {fileID: 6499669786222041970}
+  - component: {fileID: 4012000000000000001}
   m_Layer: 0
   m_Name: Hazards
   m_TagString: Untagged
@@ -1141,6 +1142,20 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
+--- !u!114 &4012000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5632639860775550547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 522fac55fed3e46cda82d15d60bac161, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hazard
+  damagePerHit: 10
+  repeatDamageInterval: 1
 --- !u!1 &6859099246467634630
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System;
 using Project.Scripts.PlayerScripts;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +12,7 @@ namespace Project.Scripts.Enemies
         private static readonly int Attack1 = Animator.StringToHash("Attack");
         private static readonly int Hurt = Animator.StringToHash("Hurt");
         private static readonly int Death = Animator.StringToHash("Death");
+        private static readonly int DeathState = Animator.StringToHash("Base Layer.Reaper_death");
 
         [Header("Movement")]
         public float moveSpeed = 1.5f;
@@ -45,6 +47,9 @@ namespace Project.Scripts.Enemies
         private float attackTimer;
         private bool isAttacking;
         private bool isHurt;
+        private bool deathSequenceCompleted;
+
+        public event Action DeathSequenceCompleted;
 
         private int facingDirection = 1;
 
@@ -73,7 +78,10 @@ namespace Project.Scripts.Enemies
         private void Update()
         {
             if (isDead)
+            {
+                UpdateDeathSequence();
                 return;
+            }
 
             if (!playerContext || !player || !animator)
             {
@@ -307,19 +315,53 @@ namespace Project.Scripts.Enemies
             if (healthSlider)
                 healthSlider.value = 0;
 
-            if (animator)
-                animator.SetTrigger(Death);
+            bool hasDeathAnimation = animator &&
+                animator.runtimeAnimatorController &&
+                animator.HasState(0, DeathState);
 
+            if (hasDeathAnimation)
+                animator.SetTrigger(Death);
+            else
+                CompleteDeathSequence();
+        }
+
+        private void UpdateDeathSequence()
+        {
+            if (deathSequenceCompleted)
+                return;
+
+            if (!animator || !animator.runtimeAnimatorController ||
+                !animator.HasState(0, DeathState))
+            {
+                CompleteDeathSequence();
+                return;
+            }
+
+            if (animator.IsInTransition(0))
+                return;
+
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+            if (state.fullPathHash == DeathState && state.normalizedTime >= 1f)
+                CompleteDeathSequence();
+        }
+
+        private void CompleteDeathSequence()
+        {
+            if (deathSequenceCompleted)
+                return;
+
+            deathSequenceCompleted = true;
+            DeathSequenceCompleted?.Invoke();
             Destroy(gameObject, destroyDelay);
         }
 
-        // Animation Event � ����� �������� �����.
+        // Событие анимации: начало атаки.
         public void FinishAttack()
         {
             isAttacking = false;
         }
 
-        // Animation Event � ����� ��������� ������.
+        // Событие анимации: конец атаки.
         public void DealDamage()
         {
             if (isDead || !isAttacking ||
