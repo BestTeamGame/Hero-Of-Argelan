@@ -232,6 +232,34 @@ PrefabInstance:
       propertyPath: bodyArmor
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: headArmor
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: activeSkill
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: weaponSlot1
+      value: 
+      objectReference: {fileID: 11400000, guid: ba93b825bfd01094bb6595b6b02cf484, type: 2}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: weaponSlot2
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: keyItems.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: 'artifacts.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: 'artifacts.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3128657516402884575, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: m_Name
       value: Player
