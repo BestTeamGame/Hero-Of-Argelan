@@ -57,6 +57,13 @@ namespace Project.Scripts.Inventory.UI
         private readonly List<ViewSlot> keySlots = new();
         private GridLayoutGroup keyGrid;
         private int selectedKeyItemIndex = -1;
+        private bool replacementMode;
+        private bool[] replacementSlotMask;
+        private bool[] previousSlotInteractable;
+        private int previousSelectedIndex;
+        private string replacementItemName;
+
+        public int SelectedSlotIndex => selectedIndex;
 
         private void Awake()
         {
@@ -99,6 +106,7 @@ namespace Project.Scripts.Inventory.UI
         public void SelectSlot(int index)
         {
             if (slots == null || index < 0 || index >= slots.Length) return;
+            if (replacementMode && !IsReplacementSlot(index)) return;
             ClearKeyItemSelection();
             selectedIndex = index;
             for (int i = 0; i < slots.Length; i++) slots[i].selection.SetActive(i == index);
@@ -110,8 +118,97 @@ namespace Project.Scripts.Inventory.UI
             detailDescription.text = item != null ? item.description : "Выбери предмет в этой категории.";
             SetScrollableText(detailStats, statsScroll, item != null ? item.stats : "");
             SetScrollableText(detailEffects, effectsScroll, item != null ? item.effects : "");
-            selectedLabel.text = "Выбрано: " + slots[index].label;
+            selectedLabel.text = replacementMode
+                ? $"Замена: {slots[index].label} — Interact для подтверждения"
+                : "Выбрано: " + slots[index].label;
             SelectionChanged?.Invoke(index);
+        }
+
+        public bool BeginReplacementMode(string itemName, int[] allowedSlots)
+        {
+            if (replacementMode || slots == null || allowedSlots == null ||
+                allowedSlots.Length == 0)
+                return false;
+
+            replacementMode = true;
+            replacementItemName = itemName;
+            previousSelectedIndex = selectedIndex;
+            replacementSlotMask = new bool[slots.Length];
+            previousSlotInteractable = new bool[slots.Length];
+
+            foreach (int index in allowedSlots)
+            {
+                if (index >= 0 && index < slots.Length)
+                    replacementSlotMask[index] = true;
+            }
+
+            bool hasAllowedSlot = false;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                Button button = slots[i]?.button;
+                previousSlotInteractable[i] = button && button.interactable;
+                if (button)
+                    button.interactable = replacementSlotMask[i];
+                hasAllowedSlot |= replacementSlotMask[i];
+            }
+
+            foreach (ViewSlot keySlot in keySlots)
+                if (keySlot?.button)
+                    keySlot.button.interactable = false;
+
+            if (!hasAllowedSlot)
+            {
+                EndReplacementMode();
+                return false;
+            }
+
+            for (int i = 0; i < replacementSlotMask.Length; i++)
+            {
+                if (!replacementSlotMask[i])
+                    continue;
+
+                SelectSlot(i);
+                break;
+            }
+
+            detailCategory.text = "Подбирается: " + replacementItemName;
+
+            return true;
+        }
+
+        public bool IsReplacementSlot(int index)
+        {
+            return replacementMode &&
+                   replacementSlotMask != null &&
+                   index >= 0 &&
+                   index < replacementSlotMask.Length &&
+                   replacementSlotMask[index];
+        }
+
+        public void EndReplacementMode()
+        {
+            if (!replacementMode)
+                return;
+
+            replacementMode = false;
+
+            if (slots != null && previousSlotInteractable != null)
+            {
+                for (int i = 0; i < slots.Length && i < previousSlotInteractable.Length; i++)
+                    if (slots[i]?.button)
+                        slots[i].button.interactable = previousSlotInteractable[i];
+            }
+
+            foreach (ViewSlot keySlot in keySlots)
+                if (keySlot?.button)
+                    keySlot.button.interactable = true;
+
+            replacementSlotMask = null;
+            previousSlotInteractable = null;
+            replacementItemName = null;
+
+            if (slots != null && slots.Length > 0)
+                SelectSlot(Mathf.Clamp(previousSelectedIndex, 0, slots.Length - 1));
         }
 
         public void SetResources(int hp, int hpLimit, int mana, int manaLimit, int coins, int arrows)
@@ -141,6 +238,7 @@ namespace Project.Scripts.Inventory.UI
             if (!keyContent) return;
 
             bool hadKeySelection = selectedKeyItemIndex >= 0;
+            int previousKeyIndex = selectedKeyItemIndex;
             ViewItem previousItem = selectedKeyItemIndex >= 0 && selectedKeyItemIndex < keySlots.Count
                 ? keySlots[selectedKeyItemIndex].item
                 : null;
@@ -195,13 +293,21 @@ namespace Project.Scripts.Inventory.UI
             UpdateKeyGridLayout();
             LayoutRebuilder.ForceRebuildLayoutImmediate(keyContent);
             
-            int restoredIndex =
-                previousItem?.source 
-                    ? keySlots.FindIndex(
+            int restoredIndex = -1;
+            if (previousItem?.source)
+            {
+                bool sameIndexStillMatches =
+                    previousKeyIndex >= 0 &&
+                    previousKeyIndex < keySlots.Count &&
+                    keySlots[previousKeyIndex].item?.source == previousItem.source;
+
+                restoredIndex = sameIndexStillMatches
+                    ? previousKeyIndex
+                    : keySlots.FindIndex(
                         slot =>
                             slot.item != null &&
-                            slot.item.source == previousItem.source)
-                    : -1;
+                            slot.item.source == previousItem.source);
+            }
             if (restoredIndex >= 0)
                 SelectKeyItem(restoredIndex);
             else if (hadKeySelection)
@@ -211,6 +317,7 @@ namespace Project.Scripts.Inventory.UI
         
         public void SelectKeyItem(int index)
         {
+            if (replacementMode) return;
             if (index < 0 || index >= keySlots.Count) return;
             selectedKeyItemIndex = index;
             if (slots != null)
@@ -346,6 +453,7 @@ namespace Project.Scripts.Inventory.UI
             background.raycastTarget = true;
             var button = obj.GetComponent<Button>();
             button.targetGraphic = background;
+            button.interactable = !replacementMode;
             
             button.onClick.AddListener(
                 () => SelectKeyItem(index)

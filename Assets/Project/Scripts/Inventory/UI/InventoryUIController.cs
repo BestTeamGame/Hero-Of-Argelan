@@ -1,4 +1,5 @@
 using System.Linq;
+using System;
 using Project.Scripts.Converters;
 using Project.Scripts.Inventory.Items;
 using Project.Scripts.PlayerScripts;
@@ -28,6 +29,11 @@ namespace Project.Scripts.Inventory.UI
         private PlayerHealth playerHealth;
         private bool isSubscribed;
         private bool isOpen;
+        private bool isReplacementMode;
+
+        public bool IsOpen => isOpen;
+        public bool IsReplacementMode => isReplacementMode;
+        public event Action ReplacementCancelled;
 
         private void Awake()
         {
@@ -58,6 +64,9 @@ namespace Project.Scripts.Inventory.UI
 
         private void OnDisable()
         {
+            if (isReplacementMode)
+                Close();
+
             Unsubscribe();
             
             if (view)
@@ -125,6 +134,54 @@ namespace Project.Scripts.Inventory.UI
             else
                 Open();
         }
+
+        public bool BeginReplacementMode(ItemData item, int[] eligibleSlots)
+        {
+            if (!item || isOpen || !view ||
+                (playerHealth && playerHealth.IsDead))
+                return false;
+
+            isReplacementMode = true;
+            Open();
+
+            if (!isOpen || !view.BeginReplacementMode(item.ItemName, eligibleSlots))
+            {
+                isReplacementMode = false;
+                if (isOpen)
+                    Close();
+                return false;
+            }
+
+            return true;
+        }
+
+        public bool TryGetSelectedReplacementSlot(out int slot)
+        {
+            slot = -1;
+            if (!isReplacementMode || !view)
+                return false;
+
+            slot = view.SelectedSlotIndex;
+            return view.IsReplacementSlot(slot);
+        }
+
+        public void CompleteReplacementMode()
+        {
+            if (!isReplacementMode)
+                return;
+
+            isReplacementMode = false;
+            view.EndReplacementMode();
+            Close();
+        }
+
+        public void CancelReplacementMode()
+        {
+            if (!isReplacementMode)
+                return;
+
+            Close();
+        }
         
         /// <summary>
         /// Открывает UI представление инвентаря и ставит игру на паузу.
@@ -147,14 +204,29 @@ namespace Project.Scripts.Inventory.UI
         /// </summary>
         public void Close()
         {
+            bool wasReplacementMode = isReplacementMode;
+            if (isReplacementMode)
+            {
+                isReplacementMode = false;
+                if (view)
+                    view.EndReplacementMode();
+            }
+
             if (!isOpen)
+            {
+                if (wasReplacementMode)
+                    ReplacementCancelled?.Invoke();
                 return;
+            }
 
             isOpen = false;
             
             view.Close();
             
             Time.timeScale = 1f;
+
+            if (wasReplacementMode)
+                ReplacementCancelled?.Invoke();
         }
 
         /// <summary>
@@ -196,12 +268,8 @@ namespace Project.Scripts.Inventory.UI
 
         private void OnPlayerDied()
         {
-            if (isOpen)
-            {
-                isOpen = false;
-                view.Close();
-                Time.timeScale = 1f;
-            }
+            if (isOpen || isReplacementMode)
+                Close();
 
             if (inventoryAction)
                 inventoryAction.action.Disable();
