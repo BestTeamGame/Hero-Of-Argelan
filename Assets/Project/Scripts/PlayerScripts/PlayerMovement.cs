@@ -31,6 +31,10 @@ namespace Project.Scripts.PlayerScripts
         [SerializeField]
         private LayerMask groundLayer;
 
+        [Header("Ladder")]
+        [SerializeField, Min(0f)]
+        private float ladderClimbSpeed = 5f;
+
         private Rigidbody2D rigidbody;
         private SpriteRenderer spriteRenderer;
         private Animator animator;
@@ -45,6 +49,10 @@ namespace Project.Scripts.PlayerScripts
         private bool jumpCutRequested;
         private bool isGrounded;
         private bool facingRight = true;
+        private bool isTouchingLadder;
+        private bool isAttachedToLadder;
+        private int ladderLayer;
+        private float defaultGravityScale;
 
         public bool IsGrounded => isGrounded;
         public bool IsFacingRight => facingRight;
@@ -52,6 +60,8 @@ namespace Project.Scripts.PlayerScripts
         private void Awake()
         {
             rigidbody = GetComponent<Rigidbody2D>();
+            defaultGravityScale = rigidbody.gravityScale;
+            ladderLayer = LayerMask.NameToLayer("Ladder");
             spriteRenderer = GetComponent<SpriteRenderer>();
             animator = GetComponent<Animator>();
 
@@ -77,6 +87,8 @@ namespace Project.Scripts.PlayerScripts
             jumpRequested = false;
             jumpHeld = false;
             jumpCutRequested = false;
+            isTouchingLadder = false;
+            DetachFromLadder();
             rigidbody.linearVelocity = new Vector2(
                 0f,
                 rigidbody.linearVelocity.y);
@@ -108,6 +120,24 @@ namespace Project.Scripts.PlayerScripts
                 jumpRequested = false;
 
                 return;
+            }
+
+            if (isTouchingLadder && jumpHeld)
+                AttachToLadder();
+
+            if (isAttachedToLadder)
+            {
+                if (!isTouchingLadder)
+                {
+                    DetachFromLadder();
+                }
+                else
+                {
+                    MoveOnLadder();
+                    jumpRequested = false;
+                    jumpCutRequested = false;
+                    return;
+                }
             }
 
             Move();
@@ -145,6 +175,13 @@ namespace Project.Scripts.PlayerScripts
         {
             jumpHeld = false;
 
+            if (isAttachedToLadder)
+            {
+                jumpRequested = false;
+                jumpCutRequested = false;
+                return;
+            }
+
             if (jumpRequested)
             {
                 jumpCutRequested = true;
@@ -168,19 +205,52 @@ namespace Project.Scripts.PlayerScripts
 
         private void Move()
         {
-            float movementMultiplier =
-                stats.GetStat(
-                    StatType.MovementSpeed
-                );
-
-            float movementSpeed =
-                baseMoveSpeed *
-                movementMultiplier;
-
             rigidbody.linearVelocity = new Vector2(
-                moveInput * movementSpeed,
+                moveInput * GetMovementSpeed(),
                 rigidbody.linearVelocity.y
             );
+        }
+
+        private float GetMovementSpeed()
+        {
+            return baseMoveSpeed * stats.GetStat(StatType.MovementSpeed);
+        }
+
+        private void MoveOnLadder()
+        {
+            rigidbody.gravityScale = 0f;
+            rigidbody.linearVelocity = new Vector2(
+                moveInput * GetMovementSpeed(),
+                jumpHeld ? ladderClimbSpeed : 0f
+            );
+        }
+
+        private void AttachToLadder()
+        {
+            isAttachedToLadder = true;
+            isGrounded = false;
+            rigidbody.gravityScale = 0f;
+            rigidbody.linearVelocity = Vector2.zero;
+        }
+
+        private void DetachFromLadder()
+        {
+            isAttachedToLadder = false;
+
+            if (rigidbody)
+                rigidbody.gravityScale = defaultGravityScale;
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (ladderLayer >= 0 && other.gameObject.layer == ladderLayer)
+                isTouchingLadder = true;
+        }
+
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (ladderLayer >= 0 && other.gameObject.layer == ladderLayer)
+                isTouchingLadder = false;
         }
 
         private void TryJump()
