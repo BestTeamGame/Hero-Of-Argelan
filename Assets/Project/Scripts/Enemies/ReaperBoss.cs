@@ -72,6 +72,9 @@ namespace Project.Scripts.Enemies
             rb.bodyType = RigidbodyType2D.Dynamic;
             rb.freezeRotation = true;
 
+            if (healthSlider)
+                healthSlider.interactable = false;
+
             UpdateHealthBar();
         }
 
