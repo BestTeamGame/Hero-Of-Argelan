@@ -119,7 +119,10 @@ MonoBehaviour:
   chestClosed: {fileID: 11400000, guid: 14357113a981c97519e55f4bd33f9cf2, type: 2}
   chestOpen: {fileID: 11400000, guid: d6b938d38be09e2e5aa9da8dc372244d, type: 2}
   chestPrefabs: []
-  chestLoot: []
+  chestLootPool: {fileID: 11400000, guid: eed0f748db0b4b42947925b2d6781d4a, type: 2}
+  worldItemPrefab: {fileID: 100000, guid: 4c36764da21841ff87dd8c3a4cd351eb, type: 3}
+  chestLootCount: {x: 1, y: 2}
+  chestLootKick: {x: 1.5, y: 3}
   chestChanceNormal: 0.139
   chestsInTreasureRoom: {x: 1, y: 2}
   chestSortingOrder: -2

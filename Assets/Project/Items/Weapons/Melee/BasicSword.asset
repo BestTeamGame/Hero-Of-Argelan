@@ -17,7 +17,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 69354997b7a75794299a8443288abbc0, type: 3}
   statModifiers: []
   itemEffects: []
-  baseDamage: 25
+  baseDamage: 30
   attackCooldown: 0.5
   attackAnimationTrigger: Attack
   radius: 0.6

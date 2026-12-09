@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Project.Scripts.Inventory;
+using Project.Scripts.Inventory.Items;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -82,8 +84,14 @@ public class RoomLevelGenerator : MonoBehaviour
     public TileBase chestOpen;
     [Tooltip("Свои сундуки-префабы (pivot = Bottom). Если заданы, используются вместо сгенерированных.")]
     public GameObject[] chestPrefabs;
-    [Tooltip("Что выпадает из сундука (префабы). Необязательно.")]
-    public GameObject[] chestLoot;
+    [Tooltip("Переиспользуемый пул предметов для сундуков.")]
+    public ItemLootPool chestLootPool;
+    [Tooltip("Префаб выпадающего предмета с WorldItemPickup.")]
+    public WorldItemPickup worldItemPrefab;
+    [Tooltip("Минимум и максимум предметов из сундука.")]
+    public Vector2Int chestLootCount = new(1, 1);
+    [Tooltip("Сила разброса предметов при выпадении: X — в стороны, Y — вверх.")]
+    public Vector2 chestLootKick = new(1.5f, 3f);
     [Range(0f, 1f)] public float chestChanceNormal = 0.18f;
     public Vector2Int chestsInTreasureRoom = new Vector2Int(1, 2);
     [Tooltip("Порядок отрисовки сундуков. Игрок должен быть выше.")]
@@ -2026,7 +2034,14 @@ public class RoomLevelGenerator : MonoBehaviour
         foreach (var cell in chestCells)
         {
             if (Has(chestPrefabs))
-                Instantiate(Pick(chestPrefabs), Center(cell.x, cell.y) - Vector3.up * half.y, Quaternion.identity, spawned);
+            {
+                GameObject chestObject = Instantiate(
+                    Pick(chestPrefabs),
+                    Center(cell.x, cell.y) - Vector3.up * half.y,
+                    Quaternion.identity,
+                    spawned);
+                ConfigureChest(chestObject);
+            }
             else
                 MakeChest(cell);
         }
@@ -2056,8 +2071,37 @@ public class RoomLevelGenerator : MonoBehaviour
         bc.size = new Vector2(1.4f, 1f);
 
         var ch = go.AddComponent<DungeonChest>();
-        ch.openSprite = SpriteOf(chestOpen);
-        ch.loot = chestLoot;
+        ch.ConfigureLoot(
+            chestLootPool,
+            worldItemPrefab,
+            chestLootCount.x,
+            chestLootCount.y,
+            chestLootKick,
+            SpriteOf(chestOpen));
+    }
+
+    void ConfigureChest(GameObject chestObject)
+    {
+        if (!chestObject) return;
+
+        if (!chestObject.GetComponentInChildren<Collider2D>())
+        {
+            var chestCollider = chestObject.AddComponent<BoxCollider2D>();
+            chestCollider.isTrigger = true;
+            chestCollider.size = new Vector2(1.4f, 1f);
+        }
+
+        var chest = chestObject.GetComponentInChildren<DungeonChest>();
+        if (!chest)
+            chest = chestObject.AddComponent<DungeonChest>();
+
+        chest.ConfigureLoot(
+            chestLootPool,
+            worldItemPrefab,
+            chestLootCount.x,
+            chestLootCount.y,
+            chestLootKick,
+            SpriteOf(chestOpen));
     }
 
     void SpawnProps(RoomInfo rm, Vector3 half)

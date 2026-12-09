@@ -159,6 +159,16 @@ namespace Project.Scripts.PlayerScripts
             if (inventoryUI && inventoryUI.IsOpen)
                 return;
 
+            DungeonChest chest = FindNearestChest();
+            WorldItemPickup pickup = FindNearestPickup();
+            if (chest && (!pickup ||
+                (chest.transform.position - transform.position).sqrMagnitude <=
+                (pickup.transform.position - transform.position).sqrMagnitude))
+            {
+                chest.Open();
+                return;
+            }
+
             TryPickUpNearbyItem();
         }
 
@@ -216,6 +226,36 @@ namespace Project.Scripts.PlayerScripts
             {
                 WorldItemPickup candidate = hit.GetComponentInParent<WorldItemPickup>();
                 if (!candidate || !candidate.CanPickUp)
+                    continue;
+
+                float distance = (candidate.transform.position - transform.position).sqrMagnitude;
+                if (distance >= closestDistance)
+                    continue;
+
+                closest = candidate;
+                closestDistance = distance;
+            }
+
+            return closest;
+        }
+
+        private DungeonChest FindNearestChest()
+        {
+            Collider2D[] nearby = Physics2D.OverlapCircleAll(
+                transform.position,
+                interactionRadius);
+
+            DungeonChest closest = null;
+            float closestDistance = float.PositiveInfinity;
+
+            foreach (Collider2D hit in nearby)
+            {
+                DungeonChest candidate = hit.GetComponent<DungeonChest>();
+                if (!candidate)
+                    candidate = hit.GetComponentInParent<DungeonChest>();
+                if (!candidate)
+                    candidate = hit.GetComponentInChildren<DungeonChest>();
+                if (!candidate || candidate.IsOpen)
                     continue;
 
                 float distance = (candidate.transform.position - transform.position).sqrMagnitude;

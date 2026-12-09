@@ -260,6 +260,10 @@ PrefabInstance:
       propertyPath: 'artifacts.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 1915043010662324090, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: worldItemPrefab
+      value: 
+      objectReference: {fileID: 11400000, guid: 4c36764da21841ff87dd8c3a4cd351eb, type: 3}
     - target: {fileID: 3128657516402884575, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: m_Name
       value: Player
@@ -306,7 +310,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7842429414785023289, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: jumpForce
-      value: 15
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 7842429414785023289, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: baseMoveSpeed
@@ -393,12 +397,24 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1682374398486175862, guid: aa8e6e2644c362e45920dae15886bc8f, type: 3}
+      propertyPath: worldItemPrefab
+      value: 
+      objectReference: {fileID: 11400000, guid: 4c36764da21841ff87dd8c3a4cd351eb, type: 3}
+    - target: {fileID: 1682374398486175862, guid: aa8e6e2644c362e45920dae15886bc8f, type: 3}
+      propertyPath: chestLootCount.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682374398486175862, guid: aa8e6e2644c362e45920dae15886bc8f, type: 3}
       propertyPath: enemiesPerRoom.x
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1682374398486175862, guid: aa8e6e2644c362e45920dae15886bc8f, type: 3}
       propertyPath: enemiesPerRoom.y
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682374398486175862, guid: aa8e6e2644c362e45920dae15886bc8f, type: 3}
+      propertyPath: chestChanceNormal
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 1682374398486175862, guid: aa8e6e2644c362e45920dae15886bc8f, type: 3}
       propertyPath: enemyPrefabs.Array.size
