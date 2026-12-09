@@ -15,14 +15,14 @@ namespace Project.Scripts.Enemies
 
         [Header("Movement")]
         public float moveSpeed = 2f;
-        public float detectionDistance = 7f;
+        public float detectionDistance = 10f;
         public float attackDistance = 1.5f;
 
         [Header("Ground Check")]
         public Transform groundCheck;
         public LayerMask groundLayer;
         public float groundCheckDistance = 0.3f;
-        public float edgeCheckDistance = 0.3f;
+        public float edgeCheckDistance = 0.4f;
         public float wallCheckDistance = 0.2f;
 
         [Header("Attack")]
