@@ -157,7 +157,10 @@ namespace Project.Scripts.PlayerScripts
             }
 
             if (inventoryUI && inventoryUI.IsOpen)
+            {
+                TryDropSelectedItem();
                 return;
+            }
 
             DungeonChest chest = FindNearestChest();
             WorldItemPickup pickup = FindNearestPickup();
@@ -170,6 +173,47 @@ namespace Project.Scripts.PlayerScripts
             }
 
             TryPickUpNearbyItem();
+        }
+
+        private void TryDropSelectedItem()
+        {
+            if (!inventoryUI.TryGetSelectedItemForDrop(
+                    out ItemData selectedItem,
+                    out int equipmentSlot,
+                    out int keyItemIndex))
+                return;
+
+            if (!worldItemPrefab)
+            {
+                Debug.LogError("Для выброса предмета не назначен префаб WorldItemPickup.", this);
+                return;
+            }
+
+            Vector3 dropPosition = transform.position +
+                Vector3.right * (movement.IsFacingRight ? 0.65f : -0.65f) +
+                Vector3.up * 0.35f;
+            WorldItemPickup droppedItem = Instantiate(
+                worldItemPrefab,
+                dropPosition,
+                Quaternion.identity);
+            droppedItem.IgnoreCollisionWith(gameObject);
+            droppedItem.Initialize(selectedItem);
+
+            ItemData removedItem = keyItemIndex >= 0
+                ? inventory.RemoveKeyItemAt(keyItemIndex)
+                : inventory.UnequipItemInSlot(equipmentSlot);
+
+            if (removedItem != selectedItem)
+            {
+                Destroy(droppedItem.gameObject);
+                if (removedItem)
+                {
+                    if (removedItem is KeyItemData keyItem)
+                        inventory.AddKeyItem(keyItem);
+                    else
+                        inventory.TryEquipItemInSlot(removedItem, equipmentSlot, out _);
+                }
+            }
         }
 
         private void TryPickUpNearbyItem()

@@ -368,6 +368,20 @@ namespace Project.Scripts.PlayerScripts
             KeyItemsChanged?.Invoke();
             return true;
         }
+
+        public KeyItemData RemoveKeyItemAt(int index)
+        {
+            if (keyItems == null || index < 0 || index >= keyItems.Count)
+                return null;
+
+            KeyItemData keyItem = keyItems[index];
+            if (!keyItem)
+                return null;
+
+            keyItems.RemoveAt(index);
+            KeyItemsChanged?.Invoke();
+            return keyItem;
+        }
         
         // Экипировка и снятие
         
@@ -636,6 +650,21 @@ namespace Project.Scripts.PlayerScripts
             
             EquipmentChanged?.Invoke();
             return skill;
+        }
+
+        public ItemData UnequipItemInSlot(int slot)
+        {
+            switch (slot)
+            {
+                case 0: return UnequipWeapon(0);
+                case 1: return UnequipWeapon(1);
+                case 2: return UnequipActiveSkill();
+                case 3: return UnequipArmor(ArmorType.Head);
+                case 4: return UnequipArmor(ArmorType.Body);
+                default:
+                    int artifactIndex = slot - 5;
+                    return UnequipArtifact(artifactIndex);
+            }
         }
     }
 }

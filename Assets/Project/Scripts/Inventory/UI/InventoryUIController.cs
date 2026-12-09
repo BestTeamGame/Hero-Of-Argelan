@@ -165,6 +165,30 @@ namespace Project.Scripts.Inventory.UI
             return view.IsReplacementSlot(slot);
         }
 
+        public bool TryGetSelectedItemForDrop(
+            out ItemData item,
+            out int equipmentSlot,
+            out int keyItemIndex)
+        {
+            item = null;
+            equipmentSlot = -1;
+            keyItemIndex = -1;
+
+            if (!isOpen || isReplacementMode || !inventory || !view)
+                return false;
+
+            keyItemIndex = view.SelectedKeyItemIndex;
+            if (keyItemIndex >= 0 && keyItemIndex < inventory.KeyItems.Count)
+            {
+                item = inventory.KeyItems[keyItemIndex];
+                return item;
+            }
+
+            equipmentSlot = view.SelectedSlotIndex;
+            item = inventory.GetItemInSlot(equipmentSlot);
+            return item;
+        }
+
         public void CompleteReplacementMode()
         {
             if (!isReplacementMode)

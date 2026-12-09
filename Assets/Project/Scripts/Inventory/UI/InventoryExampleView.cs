@@ -64,6 +64,7 @@ namespace Project.Scripts.Inventory.UI
         private string replacementItemName;
 
         public int SelectedSlotIndex => selectedIndex;
+        public int SelectedKeyItemIndex => selectedKeyItemIndex;
 
         private void Awake()
         {
@@ -120,7 +121,9 @@ namespace Project.Scripts.Inventory.UI
             SetScrollableText(detailEffects, effectsScroll, item != null ? item.effects : "");
             selectedLabel.text = replacementMode
                 ? $"Замена: {slots[index].label} — Interact для подтверждения"
-                : "Выбрано: " + slots[index].label;
+                : item != null
+                    ? $"Выбрано: {slots[index].label} — Interact: выбросить"
+                    : "Выбрано: " + slots[index].label;
             SelectionChanged?.Invoke(index);
         }
 
@@ -334,7 +337,7 @@ namespace Project.Scripts.Inventory.UI
             detailDescription.text = item.description;
             SetScrollableText(detailStats, statsScroll, item.stats);
             SetScrollableText(detailEffects, effectsScroll, item.effects);
-            selectedLabel.text = "Выбрано: " + item.title;
+            selectedLabel.text = "Выбрано: " + item.title + " — Interact: выбросить";
             KeyItemSelectionChanged?.Invoke(index);
         }
 

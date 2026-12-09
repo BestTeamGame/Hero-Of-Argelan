@@ -375,7 +375,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 234225900e9a67647aad850222746996, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReaperBoss
-  maxHealth: 100
+  maxHealth: 200
   maxVerticalChaseDistance: 1.5
   moveSpeed: 2
   detectionDistance: 11
