@@ -2931,6 +2931,26 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &462516967 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1388833023517512765, guid: 84f80381286e8fa42bb97d9722318ced, type: 3}
+  m_PrefabInstance: {fileID: 1435402608}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &462516974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 462516967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf9c5150710c0f24aadb56f0352ccb9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDrop
+  dropPrefab: {fileID: 5424301012869774558, guid: 47d8e01b60b399f44a7985bcbdadd6ea, type: 3}
+  dropAmount: 1
+  dropOffset: {x: 1, y: 1}
 --- !u!1 &491601012
 GameObject:
   m_ObjectHideFlags: 0
@@ -10706,6 +10726,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 779048023755229779, guid: 84f80381286e8fa42bb97d9722318ced, type: 3}
+      propertyPath: dropAmount
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 779048023755229779, guid: 84f80381286e8fa42bb97d9722318ced, type: 3}
+      propertyPath: dropPrefab
+      value: 
+      objectReference: {fileID: 5126992126916629901, guid: 13ddec2f7e3625c4ea6caadd1f6b4e87, type: 3}
+    - target: {fileID: 779048023755229779, guid: 84f80381286e8fa42bb97d9722318ced, type: 3}
+      propertyPath: dropOffset.x
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1001825250603802249, guid: 84f80381286e8fa42bb97d9722318ced, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.59
@@ -10757,7 +10789,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1388833023517512765, guid: 84f80381286e8fa42bb97d9722318ced, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 462516974}
   m_SourcePrefab: {fileID: 100100000, guid: 84f80381286e8fa42bb97d9722318ced, type: 3}
 --- !u!1 &1485633890
 GameObject:
@@ -12674,11 +12709,11 @@ PrefabInstance:
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: weaponSlot1
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 1539db01ded74f8b8ee6c13bbaad1dc2, type: 2}
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: weaponSlot2
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: d6b1c8bb77f943608d35ab6a2176d13e, type: 2}
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: keyItems.Array.size
       value: 5

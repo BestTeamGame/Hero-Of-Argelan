@@ -9,24 +9,36 @@ public class Enemy : MonoBehaviour
 
     protected bool isDead;
 
+    [Header("Health Bar")]
+    [SerializeField] private EnemyHealthBar healthBar;
+
     [Header("Platform Safety")]
-    [Tooltip("Максимальная разница высоты для преследования игрока.")]
     public float maxVerticalChaseDistance = 1.5f;
 
     protected virtual void Start()
     {
         currentHealth = maxHealth;
+
+        if (healthBar == null)
+            healthBar = GetComponentInChildren<EnemyHealthBar>(true);
+
+        if (healthBar != null)
+        {
+            healthBar.Hide();
+            healthBar.SetHealth(currentHealth, maxHealth);
+        }
+        else
+        {
+            Debug.LogError("Не найдена полоска здоровья у " + gameObject.name);
+        }
     }
 
-    // Проверяем, находится ли игрок примерно на той же высоте.
-    // Это предотвращает преследование через недоступные платформы.
     protected bool IsPlayerOnReachableHeight(Transform target)
     {
         if (target == null)
             return false;
 
-        float verticalDistance =
-            Mathf.Abs(target.position.y - transform.position.y);
+        float verticalDistance = Mathf.Abs(target.position.y - transform.position.y);
 
         return verticalDistance <= maxVerticalChaseDistance;
     }
@@ -38,6 +50,19 @@ public class Enemy : MonoBehaviour
 
         currentHealth -= damage;
         currentHealth = Mathf.Max(0, currentHealth);
+
+        if (healthBar != null)
+        {
+            if (currentHealth > 0)
+            {
+                healthBar.Show();
+                healthBar.SetHealth(currentHealth, maxHealth);
+            }
+            else
+            {
+                healthBar.Hide();
+            }
+        }
 
         Debug.Log(gameObject.name + " получил урон: " + damage);
 
