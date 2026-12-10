@@ -377,6 +377,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReaperBoss
   maxHealth: 200
+  healthBar: {fileID: 0}
   maxVerticalChaseDistance: 1.5
   moveSpeed: 2
   detectionDistance: 11
@@ -408,6 +409,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   maxHealth: 100
+  healthBar: {fileID: 0}
   maxVerticalChaseDistance: 1.5
 --- !u!114 &3925917374722040434
 MonoBehaviour:
@@ -421,8 +423,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf9c5150710c0f24aadb56f0352ccb9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDrop
-  dropPrefab: {fileID: 0}
-  dropAmount: 1
+  drops:
+  - dropPrefab: {fileID: 8365646130456505441, guid: 8a8576fe43ebd1144a211bfcb85dd2a5, type: 3}
+    minAmount: 10
+    maxAmount: 10
+  - dropPrefab: {fileID: 3876575494254150275, guid: 558bfa9216a57aa4492867d12f44f05d, type: 3}
+    minAmount: 10
+    maxAmount: 10
   dropOffset: {x: 0, y: 0.5}
 --- !u!1 &4792171232002887677
 GameObject:

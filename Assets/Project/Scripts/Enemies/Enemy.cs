@@ -29,13 +29,13 @@ public class Enemy : MonoBehaviour
         }
         else
         {
-            Debug.LogError("Не найдена полоска здоровья у " + gameObject.name);
+            Debug.LogError("пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ " + gameObject.name);
         }
     }
 
     protected bool IsPlayerOnReachableHeight(Transform target)
     {
-        if (target == null)
+        if (!target)
             return false;
 
         float verticalDistance = Mathf.Abs(target.position.y - transform.position.y);
@@ -43,6 +43,7 @@ public class Enemy : MonoBehaviour
         return verticalDistance <= maxVerticalChaseDistance;
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public virtual void TakeDamage(int damage)
     {
         if (isDead || damage <= 0)
@@ -51,7 +52,7 @@ public class Enemy : MonoBehaviour
         currentHealth -= damage;
         currentHealth = Mathf.Max(0, currentHealth);
 
-        if (healthBar != null)
+        if (healthBar)
         {
             if (currentHealth > 0)
             {
@@ -64,7 +65,7 @@ public class Enemy : MonoBehaviour
             }
         }
 
-        Debug.Log(gameObject.name + " получил урон: " + damage);
+        Debug.Log(gameObject.name + " пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ: " + damage);
 
         if (currentHealth <= 0)
             Die();
@@ -77,7 +78,7 @@ public class Enemy : MonoBehaviour
 
         isDead = true;
 
-        Debug.Log(gameObject.name + " умер");
+        Debug.Log(gameObject.name + " пїЅпїЅпїЅпїЅ");
 
         Destroy(gameObject, 2f);
     }
