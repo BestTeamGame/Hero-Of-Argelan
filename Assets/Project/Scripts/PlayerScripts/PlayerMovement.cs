@@ -54,6 +54,28 @@ namespace Project.Scripts.PlayerScripts
             health = GetComponent<PlayerHealth>();
         }
 
+        private void OnEnable()
+        {
+            health.Died += OnPlayerDied;
+            if (health.IsDead)
+                OnPlayerDied();
+        }
+
+        private void OnDisable()
+        {
+            health.Died -= OnPlayerDied;
+        }
+
+        private void OnPlayerDied()
+        {
+            moveInput = 0f;
+            jumpRequested = false;
+            rigidbody.linearVelocity = new Vector2(
+                0f,
+                rigidbody.linearVelocity.y);
+            rigidbody.angularVelocity = 0f;
+        }
+
         private void Update()
         {
             if (health.IsDead)

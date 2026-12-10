@@ -97,7 +97,7 @@ namespace Project.Scripts.PlayerScripts
             {
                 StatType.MaxHealth => Mathf.Max(1f, value),
                 StatType.MaxMana => Mathf.Max(0f, value),
-                StatType.Defense => Mathf.Max(0f, value),
+                StatType.Defense => Mathf.Clamp(value, 0f, 100f),
 
                 StatType.MeleeDamage => Mathf.Max(0f, value),
                 StatType.MagicDamage => Mathf.Max(0f, value),

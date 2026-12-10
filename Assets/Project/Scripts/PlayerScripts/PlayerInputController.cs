@@ -13,6 +13,7 @@ namespace Project.Scripts.PlayerScripts
         private PlayerCombat combat;
         private PlayerSkillController skills;
         private PlayerConsumables consumables;
+        private PlayerHealth health;
 
         private InputSystem_Actions input;
 
@@ -22,13 +23,14 @@ namespace Project.Scripts.PlayerScripts
             combat = GetComponent<PlayerCombat>();
             skills = GetComponent<PlayerSkillController>();
             consumables = GetComponent<PlayerConsumables>();
+            health = GetComponent<PlayerHealth>();
 
             input = new InputSystem_Actions();
         }
 
         private void OnEnable()
         {
-            input.Player.Enable();
+            health.Died += OnPlayerDied;
 
             input.Player.Move.performed += OnMove;
             input.Player.Move.canceled += OnMove;
@@ -47,10 +49,20 @@ namespace Project.Scripts.PlayerScripts
 
             input.Player.ManaPotion.performed +=
                 OnManaPotion;
+
+            if (health.IsDead)
+            {
+                OnPlayerDied();
+                return;
+            }
+
+            input.Player.Enable();
         }
 
         private void OnDisable()
         {
+            health.Died -= OnPlayerDied;
+
             input.Player.Move.performed -= OnMove;
             input.Player.Move.canceled -= OnMove;
 
@@ -72,6 +84,12 @@ namespace Project.Scripts.PlayerScripts
             input.Player.Disable();
 
             movement.SetMoveInput(Vector2.zero);
+        }
+
+        private void OnPlayerDied()
+        {
+            movement.SetMoveInput(Vector2.zero);
+            input.Player.Disable();
         }
 
         private void OnDestroy()

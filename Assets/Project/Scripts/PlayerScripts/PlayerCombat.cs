@@ -115,8 +115,7 @@ namespace Project.Scripts.PlayerScripts
 
             if (useAlternateAttack)
             {
-                if (alternateAttack == null ||
-                    !alternateAttack.CanUseAlternateAttack(context) ||
+                if (!alternateAttack.CanUseAlternateAttack(context) ||
                     !alternateAttack.TryConsumeAlternateResources(context))
                 {
                     return false;
@@ -145,9 +144,7 @@ namespace Project.Scripts.PlayerScripts
                 HasAttackAnimation(weapon.AttackAnimationTrigger))
             {
                 pendingWeapon = weapon;
-                pendingAlternateAttack = useAlternateAttack
-                    ? alternateAttack
-                    : null;
+                pendingAlternateAttack = null;
                 pendingAttackContext = attackContext;
                 hasPendingAttack = true;
                 isAttackAnimationPlaying = true;
@@ -312,8 +309,16 @@ namespace Project.Scripts.PlayerScripts
             float multiplier =
                 stats.GetStat(weapon.DamageStat);
 
-            return weapon.BaseDamage *
-                   multiplier;
+            float damage = weapon.BaseDamage * multiplier;
+            float criticalChance = stats.GetStat(StatType.CritChance);
+
+            if (criticalChance > 0f &&
+                (criticalChance >= 1f || Random.value < criticalChance))
+            {
+                damage *= stats.GetStat(StatType.CritMultiplier);
+            }
+
+            return damage;
         }
 
         private Vector2 GetAttackDirection()

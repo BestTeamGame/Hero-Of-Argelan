@@ -1,5 +1,4 @@
-using UnityEngine;
-
+using Project.Scripts.Enemies;
 using UnityEngine;
 
 namespace Project.Scripts
@@ -84,7 +83,7 @@ namespace Project.Scripts
             if (enemy != null)
             {
                 Debug.Log(
-                    "Стрела попала в: " +
+                    "пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ: " +
                     enemy.name
                 );
 

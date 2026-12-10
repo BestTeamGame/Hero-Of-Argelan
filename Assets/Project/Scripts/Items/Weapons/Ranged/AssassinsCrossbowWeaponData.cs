@@ -1,7 +1,6 @@
 using Project.Scripts.Combat;
 using Project.Scripts.Combat.Projectiles;
 using Project.Scripts.Inventory.Items;
-using Project.Scripts;
 using Project.Scripts.PlayerScripts;
 using Project.Scripts.Stats;
 using UnityEngine;

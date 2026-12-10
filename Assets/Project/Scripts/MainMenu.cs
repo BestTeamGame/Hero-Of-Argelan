@@ -1,53 +1,56 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class MainMenu : MonoBehaviour
+namespace Project.Scripts
 {
-    [Header("Scene")]
-    [SerializeField] private string gameSceneName = "Game";
-
-    [Header("Settings")]
-    [SerializeField] private GameObject settingsPanel;
-
-    [Header("Main Menu Buttons")]
-    [SerializeField] private GameObject playButton;
-    [SerializeField] private GameObject settingsButton;
-    [SerializeField] private GameObject exitButton;
-
-    private void Start()
+    public class MainMenu : MonoBehaviour
     {
-        settingsPanel.SetActive(false);
-    }
+        [Header("Scene")]
+        [SerializeField] private string gameSceneName = "Game";
 
-    public void Play()
-    {
-        SceneManager.LoadScene(gameSceneName);
-    }
+        [Header("Settings")]
+        [SerializeField] private GameObject settingsPanel;
 
-    public void Settings()
-    {
-        settingsPanel.SetActive(true);
+        [Header("Main Menu Buttons")]
+        [SerializeField] private GameObject playButton;
+        [SerializeField] private GameObject settingsButton;
+        [SerializeField] private GameObject exitButton;
 
-        playButton.SetActive(false);
-        settingsButton.SetActive(false);
-        exitButton.SetActive(false);
-    }
+        private void Start()
+        {
+            settingsPanel.SetActive(false);
+        }
 
-    public void Back()
-    {
-        settingsPanel.SetActive(false);
+        public void Play()
+        {
+            SceneManager.LoadScene(gameSceneName);
+        }
 
-        playButton.SetActive(true);
-        settingsButton.SetActive(true);
-        exitButton.SetActive(true);
-    }
+        public void Settings()
+        {
+            settingsPanel.SetActive(true);
 
-    public void Exit()
-    {
-        Application.Quit();
+            playButton.SetActive(false);
+            settingsButton.SetActive(false);
+            exitButton.SetActive(false);
+        }
+
+        public void Back()
+        {
+            settingsPanel.SetActive(false);
+
+            playButton.SetActive(true);
+            settingsButton.SetActive(true);
+            exitButton.SetActive(true);
+        }
+
+        public void Exit()
+        {
+            Application.Quit();
 
 #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
+            UnityEditor.EditorApplication.isPlaying = false;
 #endif
+        }
     }
 }

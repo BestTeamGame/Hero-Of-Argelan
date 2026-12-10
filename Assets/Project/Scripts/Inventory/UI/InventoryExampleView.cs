@@ -43,6 +43,8 @@ namespace Project.Scripts.Inventory.UI
         public RectTransform window, keyContent;
         public int selectedIndex;
         private float remaining, duration;
+        private ScrollRect statsScroll;
+        private ScrollRect effectsScroll;
         public event Action<int> SelectionChanged;
         public event Action CloseRequested;
 
@@ -69,6 +71,8 @@ namespace Project.Scripts.Inventory.UI
                 closeButton.onClick.AddListener(
                     () => CloseRequested?.Invoke()
                 );
+            statsScroll = CreateTextScroll(detailStats);
+            effectsScroll = CreateTextScroll(detailEffects);
             if (keyContent) keyGrid = keyContent.GetComponent<GridLayoutGroup>();
             SelectSlot(selectedIndex);
         }
@@ -104,8 +108,8 @@ namespace Project.Scripts.Inventory.UI
             detailTitle.text = item != null ? item.title : "Пустой слот";
             detailCategory.text = item != null ? item.category : slots[index].label;
             detailDescription.text = item != null ? item.description : "Выбери предмет в этой категории.";
-            detailStats.text = item != null ? item.stats : "";
-            detailEffects.text = item != null ? item.effects : "";
+            SetScrollableText(detailStats, statsScroll, item != null ? item.stats : "");
+            SetScrollableText(detailEffects, effectsScroll, item != null ? item.effects : "");
             selectedLabel.text = "Выбрано: " + slots[index].label;
             SelectionChanged?.Invoke(index);
         }
@@ -221,8 +225,8 @@ namespace Project.Scripts.Inventory.UI
             detailTitle.text = item.title;
             detailCategory.text = item.category;
             detailDescription.text = item.description;
-            detailStats.text = item.stats;
-            detailEffects.text = item.effects;
+            SetScrollableText(detailStats, statsScroll, item.stats);
+            SetScrollableText(detailEffects, effectsScroll, item.effects);
             selectedLabel.text = "Выбрано: " + item.title;
             KeyItemSelectionChanged?.Invoke(index);
         }
@@ -232,6 +236,85 @@ namespace Project.Scripts.Inventory.UI
             selectedKeyItemIndex = -1;
             foreach (ViewSlot slot in keySlots)
                 if (slot.selection) slot.selection.SetActive(false);
+        }
+
+        private static ScrollRect CreateTextScroll(Text text)
+        {
+            if (!text)
+                return null;
+
+            RectTransform textRect = text.rectTransform;
+            RectTransform parent = textRect.parent as RectTransform;
+            if (!parent)
+                return null;
+
+            int siblingIndex = textRect.GetSiblingIndex();
+            Vector2 anchorMin = textRect.anchorMin;
+            Vector2 anchorMax = textRect.anchorMax;
+            Vector2 anchoredPosition = textRect.anchoredPosition;
+            Vector2 sizeDelta = textRect.sizeDelta;
+            Vector2 pivot = textRect.pivot;
+
+            GameObject viewportObject = new GameObject(
+                text.name + "Scroll",
+                typeof(RectTransform),
+                typeof(Image),
+                typeof(RectMask2D),
+                typeof(ScrollRect));
+            RectTransform viewport = viewportObject.GetComponent<RectTransform>();
+            viewport.SetParent(parent, false);
+            viewport.SetSiblingIndex(siblingIndex);
+            viewport.anchorMin = anchorMin;
+            viewport.anchorMax = anchorMax;
+            viewport.anchoredPosition = anchoredPosition;
+            viewport.sizeDelta = sizeDelta;
+            viewport.pivot = pivot;
+
+            Image raycastTarget = viewportObject.GetComponent<Image>();
+            raycastTarget.color = new Color(1f, 1f, 1f, 0f);
+            raycastTarget.raycastTarget = true;
+
+            textRect.SetParent(viewport, false);
+            textRect.anchorMin = new Vector2(0f, 1f);
+            textRect.anchorMax = new Vector2(1f, 1f);
+            textRect.pivot = new Vector2(0f, 1f);
+            textRect.anchoredPosition = Vector2.zero;
+            textRect.sizeDelta = new Vector2(0f, viewport.rect.height);
+            text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            text.verticalOverflow = VerticalWrapMode.Overflow;
+            text.raycastTarget = false;
+
+            ScrollRect scroll = viewportObject.GetComponent<ScrollRect>();
+            scroll.viewport = viewport;
+            scroll.content = textRect;
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 18f;
+            return scroll;
+        }
+
+        private static void SetScrollableText(
+            Text text,
+            ScrollRect scroll,
+            string value)
+        {
+            if (!text)
+                return;
+
+            text.text = value ?? "";
+            if (!scroll || !scroll.content || !scroll.viewport)
+                return;
+
+            Canvas.ForceUpdateCanvases();
+            float contentHeight = Mathf.Max(
+                scroll.viewport.rect.height,
+                text.preferredHeight);
+            scroll.content.SetSizeWithCurrentAnchors(
+                RectTransform.Axis.Vertical,
+                contentHeight);
+            scroll.StopMovement();
+            scroll.verticalNormalizedPosition = 1f;
         }
 
         private void UpdateKeyGridLayout()

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Project.Scripts.Combat;
+using Project.Scripts.Enemies;
 using Project.Scripts.Inventory.Items;
 using Project.Scripts.Stats;
 using UnityEngine;
