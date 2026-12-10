@@ -96,7 +96,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -0.75, y: 0}
+  m_AnchoredPosition: {x: 0.75, y: 0}
   m_SizeDelta: {x: 1.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6331349751189567357
@@ -169,7 +169,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 4.9987793, y: 0}
+  m_AnchoredPosition: {x: -4.9987793, y: 0}
   m_SizeDelta: {x: 0, y: 77.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &5126992126916629901
@@ -371,6 +371,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoblinEnemy
   maxHealth: 100
+  healthBar: {fileID: 2055693214606475158}
   maxVerticalChaseDistance: 1.5
   moveSpeed: 3
   detectionDistance: 10
@@ -432,7 +433,7 @@ RectTransform:
   m_GameObject: {fileID: 6624312008301156599}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.01, y: 0.002, z: 1}
+  m_LocalScale: {x: 0.01, y: 0.0019, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7106665061444421073}
@@ -441,8 +442,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -958.79, y: -536.58}
-  m_SizeDelta: {x: 155, y: 155}
+  m_AnchoredPosition: {x: -958.78, y: -536.71}
+  m_SizeDelta: {x: 111, y: 111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3474452911324788946
 MonoBehaviour:
@@ -487,7 +488,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 0}
   m_FillRect: {fileID: 5251949836387158976}
   m_HandleRect: {fileID: 0}
-  m_Direction: 0
+  m_Direction: 1
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
@@ -582,6 +583,7 @@ GameObject:
   - component: {fileID: 258717523600523589}
   - component: {fileID: 1388189727984864069}
   - component: {fileID: 6628858573404894995}
+  - component: {fileID: 2055693214606475158}
   m_Layer: 5
   m_Name: Canvas (1)
   m_TagString: Untagged
@@ -673,6 +675,19 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &2055693214606475158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7060471375890171912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64a8eaf62ae8824aae20000602b13ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBar
+  slider: {fileID: 3474452911324788946}
 --- !u!1 &7842387177674657473
 GameObject:
   m_ObjectHideFlags: 0
@@ -707,6 +722,6 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: 1.5, y: 0}
+  m_AnchoredPosition: {x: -1.4999924, y: 0}
   m_SizeDelta: {x: -0.03, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}

@@ -65,7 +65,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -0.75, y: 0}
+  m_AnchoredPosition: {x: 0.75, y: 0}
   m_SizeDelta: {x: 1.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6912508039275065026
@@ -118,6 +118,7 @@ GameObject:
   - component: {fileID: 1341823294279286251}
   - component: {fileID: 8646449122098629241}
   - component: {fileID: 85924929507644076}
+  - component: {fileID: 5819865813648168479}
   m_Layer: 5
   m_Name: Canvas (1)
   m_TagString: Untagged
@@ -209,6 +210,19 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &5819865813648168479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2263637457452688752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64a8eaf62ae8824aae20000602b13ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBar
+  slider: {fileID: 2239737182397754431}
 --- !u!1 &2378303682182551106
 GameObject:
   m_ObjectHideFlags: 0
@@ -235,7 +249,7 @@ RectTransform:
   m_GameObject: {fileID: 2378303682182551106}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.01, y: 0.002, z: 1}
+  m_LocalScale: {x: 0.01, y: 0.0019, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 250986722462484444}
@@ -244,8 +258,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -969.36, y: -537.2498}
-  m_SizeDelta: {x: 155, y: 155}
+  m_AnchoredPosition: {x: -969.3654, y: -537.30396}
+  m_SizeDelta: {x: 111, y: 111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2239737182397754431
 MonoBehaviour:
@@ -290,11 +304,11 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 0}
   m_FillRect: {fileID: 4948450512634885439}
   m_HandleRect: {fileID: 0}
-  m_Direction: 0
+  m_Direction: 1
   m_MinValue: 0
-  m_MaxValue: 1
+  m_MaxValue: 1111
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 1111
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -496,6 +510,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DemonEnemy
   maxHealth: 100
+  healthBar: {fileID: 5819865813648168479}
   maxVerticalChaseDistance: 1.5
   moveSpeed: 2.5
   detectionDistance: 8
@@ -633,7 +648,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 4.9987793, y: 0}
+  m_AnchoredPosition: {x: -4.9987793, y: 0}
   m_SizeDelta: {x: 0, y: 77.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8244211556869836852
@@ -670,6 +685,6 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: 1.5, y: 0}
+  m_AnchoredPosition: {x: -1.5, y: 0}
   m_SizeDelta: {x: -0.03, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
