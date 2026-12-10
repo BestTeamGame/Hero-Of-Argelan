@@ -1,73 +1,94 @@
 
 using UnityEngine;
 
-namespace Project.Scripts.Enemies
+public class Enemy : MonoBehaviour
 {
-    public class Enemy : MonoBehaviour
+    [Header("Health")]
+    public int maxHealth = 100;
+    protected int currentHealth;
+
+    protected bool isDead;
+
+    [Header("Health Bar")]
+    [SerializeField] private EnemyHealthBar healthBar;
+
+    [Header("Platform Safety")]
+    public float maxVerticalChaseDistance = 1.5f;
+
+    protected virtual void Start()
     {
-        [Header("Health")]
-        public int maxHealth = 100;
-        protected int currentHealth;
+        currentHealth = maxHealth;
 
-        protected bool isDead;
+        if (healthBar == null)
+            healthBar = GetComponentInChildren<EnemyHealthBar>(true);
 
-        [Header("Platform Safety")]
-        [Tooltip("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ.")]
-        public float maxVerticalChaseDistance = 1.5f;
-
-        protected virtual void Start()
+        if (healthBar != null)
         {
-            currentHealth = maxHealth;
+            healthBar.Hide();
+            healthBar.SetHealth(currentHealth, maxHealth);
+        }
+        else
+        {
+            Debug.LogError("Не найдена полоска здоровья у " + gameObject.name);
+        }
+    }
+
+    protected bool IsPlayerOnReachableHeight(Transform target)
+    {
+        if (target == null)
+            return false;
+
+        float verticalDistance = Mathf.Abs(target.position.y - transform.position.y);
+
+        return verticalDistance <= maxVerticalChaseDistance;
+    }
+
+    public virtual void TakeDamage(int damage)
+    {
+        if (isDead || damage <= 0)
+            return;
+
+        currentHealth -= damage;
+        currentHealth = Mathf.Max(0, currentHealth);
+
+        if (healthBar != null)
+        {
+            if (currentHealth > 0)
+            {
+                healthBar.Show();
+                healthBar.SetHealth(currentHealth, maxHealth);
+            }
+            else
+            {
+                healthBar.Hide();
+            }
         }
 
-        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ.
-        // пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
-        protected bool IsPlayerOnReachableHeight(Transform target)
-        {
-            if (!target)
-                return false;
+        Debug.Log(gameObject.name + " получил урон: " + damage);
 
-            float verticalDistance =
-                Mathf.Abs(target.position.y - transform.position.y);
+        if (currentHealth <= 0)
+            Die();
+    }
 
-            return verticalDistance <= maxVerticalChaseDistance;
-        }
+    protected virtual void Die()
+    {
+        if (isDead)
+            return;
 
-        // ReSharper disable Unity.PerformanceAnalysis
-        public virtual void TakeDamage(int damage)
-        {
-            if (isDead || damage <= 0)
-                return;
+        isDead = true;
 
-            currentHealth -= damage;
-            currentHealth = Mathf.Max(0, currentHealth);
+        Debug.Log(gameObject.name + " умер");
 
-            Debug.Log(gameObject.name + " пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ: " + damage);
+        Destroy(gameObject, 2f);
+    }
 
-            if (currentHealth <= 0)
-                Die();
-        }
+    public int GetCurrentHealth()
+    {
+        return currentHealth;
+    }
 
-        protected virtual void Die()
-        {
-            if (isDead)
-                return;
-
-            isDead = true;
-
-            Debug.Log(gameObject.name + " пїЅпїЅпїЅпїЅ");
-
-            Destroy(gameObject, 2f);
-        }
-
-        public int GetCurrentHealth()
-        {
-            return currentHealth;
-        }
-
-        public int GetMaxHealth()
-        {
-            return maxHealth;
-        }
+    public int GetMaxHealth()
+    {
+        return maxHealth;
     }
 }
