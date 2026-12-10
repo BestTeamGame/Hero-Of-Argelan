@@ -6,6 +6,13 @@ using UnityEngine;
 
 namespace Project.Scripts.PlayerScripts
 {
+    public enum InventoryItemAddResult
+    {
+        Added,
+        RequiresReplacement,
+        Unsupported
+    }
+
     [RequireComponent(typeof(PlayerStats))]
     [RequireComponent(typeof(PlayerEffects))]
     public class PlayerInventory : MonoBehaviour
@@ -74,6 +81,123 @@ namespace Project.Scripts.PlayerScripts
         public event Action EquipmentChanged;
         public event Action ResourcesChanged;
         public event Action KeyItemsChanged;
+
+        public InventoryItemAddResult TryAddToFirstFreeSlot(
+            ItemData item,
+            out int[] occupiedCompatibleSlots)
+        {
+            occupiedCompatibleSlots = Array.Empty<int>();
+
+            if (!item)
+                return InventoryItemAddResult.Unsupported;
+
+            if (item is KeyItemData keyItem)
+                return AddKeyItem(keyItem)
+                    ? InventoryItemAddResult.Added
+                    : InventoryItemAddResult.Unsupported;
+
+            List<int> compatibleSlots = GetCompatibleSlots(item);
+            if (compatibleSlots.Count == 0)
+                return InventoryItemAddResult.Unsupported;
+
+            foreach (int slot in compatibleSlots)
+            {
+                if (GetItemInSlot(slot))
+                    continue;
+
+                return TryEquipItemInSlot(item, slot, out _)
+                    ? InventoryItemAddResult.Added
+                    : InventoryItemAddResult.Unsupported;
+            }
+
+            occupiedCompatibleSlots = compatibleSlots.ToArray();
+            return InventoryItemAddResult.RequiresReplacement;
+        }
+
+        public ItemData GetItemInSlot(int slot)
+        {
+            switch (slot)
+            {
+                case 0: return weaponSlot1;
+                case 1: return weaponSlot2;
+                case 2: return activeSkill;
+                case 3: return headArmor;
+                case 4: return bodyArmor;
+                default:
+                    int artifactIndex = slot - 5;
+                    return artifacts != null &&
+                           artifactIndex >= 0 &&
+                           artifactIndex < artifacts.Length
+                        ? artifacts[artifactIndex]
+                        : null;
+            }
+        }
+
+        public bool TryEquipItemInSlot(
+            ItemData item,
+            int slot,
+            out ItemData displacedItem)
+        {
+            displacedItem = null;
+
+            if (!item)
+                return false;
+
+            switch (item)
+            {
+                case WeaponData weapon when slot == 0 || slot == 1:
+                    displacedItem = EquipWeapon(weapon, slot);
+                    return true;
+
+                case ActiveSkillData skill when slot == 2:
+                    displacedItem = EquipActiveSkill(skill);
+                    return true;
+
+                case ArmorData armor when
+                    (armor.ArmorType == ArmorType.Head && slot == 3) ||
+                    (armor.ArmorType == ArmorType.Body && slot == 4):
+                    displacedItem = EquipArmor(armor);
+                    return true;
+
+                case ArtifactData artifact when
+                    artifacts != null &&
+                    slot >= 5 &&
+                    slot < 5 + artifacts.Length:
+                    displacedItem = EquipArtifact(artifact, slot - 5);
+                    return true;
+
+                default:
+                    return false;
+            }
+        }
+
+        private List<int> GetCompatibleSlots(ItemData item)
+        {
+            var result = new List<int>();
+
+            switch (item)
+            {
+                case WeaponData:
+                    result.Add(0);
+                    result.Add(1);
+                    break;
+                case ActiveSkillData:
+                    result.Add(2);
+                    break;
+                case ArmorData armor when armor.ArmorType == ArmorType.Head:
+                    result.Add(3);
+                    break;
+                case ArmorData armor when armor.ArmorType == ArmorType.Body:
+                    result.Add(4);
+                    break;
+                case ArtifactData when artifacts != null:
+                    for (int i = 0; i < artifacts.Length; i++)
+                        result.Add(5 + i);
+                    break;
+            }
+
+            return result;
+        }
 
         // Инициализация
         
@@ -223,7 +347,7 @@ namespace Project.Scripts.PlayerScripts
         /// <returns>Успешна ли операция</returns>
         public bool AddKeyItem(KeyItemData keyItem)
         {
-            if (!keyItem || HasKeyItem(keyItem))
+            if (!keyItem)
                 return false;
             
             keyItems.Add(keyItem);
@@ -243,6 +367,20 @@ namespace Project.Scripts.PlayerScripts
             
             KeyItemsChanged?.Invoke();
             return true;
+        }
+
+        public KeyItemData RemoveKeyItemAt(int index)
+        {
+            if (keyItems == null || index < 0 || index >= keyItems.Count)
+                return null;
+
+            KeyItemData keyItem = keyItems[index];
+            if (!keyItem)
+                return null;
+
+            keyItems.RemoveAt(index);
+            KeyItemsChanged?.Invoke();
+            return keyItem;
         }
         
         // Экипировка и снятие
@@ -512,6 +650,21 @@ namespace Project.Scripts.PlayerScripts
             
             EquipmentChanged?.Invoke();
             return skill;
+        }
+
+        public ItemData UnequipItemInSlot(int slot)
+        {
+            switch (slot)
+            {
+                case 0: return UnequipWeapon(0);
+                case 1: return UnequipWeapon(1);
+                case 2: return UnequipActiveSkill();
+                case 3: return UnequipArmor(ArmorType.Head);
+                case 4: return UnequipArmor(ArmorType.Body);
+                default:
+                    int artifactIndex = slot - 5;
+                    return UnequipArtifact(artifactIndex);
+            }
         }
     }
 }

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c6caa7bf6c44a7bb08d282d9bc08a54, type: 3}
+  m_Name: DefaultDungeonLoot
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Inventory.Items.ItemLootPool
+  items:
+  - {fileID: 11400000, guid: 85a24a1672385e547a37bdede0288e75, type: 2}
+  - {fileID: 11400000, guid: 6926870da790fda40806155b1d4ed5a7, type: 2}
+  - {fileID: 11400000, guid: 8cf7f1797d67c354ca7394d04044aa9e, type: 2}
+  - {fileID: 11400000, guid: 01aa82ca3865e684fb8e1a4ffcc413d8, type: 2}
+  - {fileID: 11400000, guid: 115182821e23ad04a98f993cc6ae6af3, type: 2}
+  - {fileID: 11400000, guid: d2d9704edbc4f724187aa7f822e719b1, type: 2}
+  - {fileID: 11400000, guid: 9d2075a3ae0947879f985ed935239ef1, type: 2}
+  - {fileID: 11400000, guid: d9a2e2f91a704dba989d0d597ef88dd0, type: 2}
+  - {fileID: 11400000, guid: 3a9de628f2b143cf8d7d9dfe39017bb3, type: 2}
+  - {fileID: 11400000, guid: 64db0896d9ce4c41a9a9e91736c0cf26, type: 2}
+  - {fileID: 11400000, guid: b81b2496fd00d1345aad6b6a33298870, type: 2}
+  - {fileID: 11400000, guid: c1adbc8a45044681b66e2a24c5e72d37, type: 2}
+  - {fileID: 11400000, guid: d6b1c8bb77f943608d35ab6a2176d13e, type: 2}
+  - {fileID: 11400000, guid: 54f703b776b5cdb49a23d2d1a2d9e587, type: 2}
+  - {fileID: 11400000, guid: 1539db01ded74f8b8ee6c13bbaad1dc2, type: 2}
+  - {fileID: 11400000, guid: 4a3f89cac9421694a92013b40fb004f2, type: 2}

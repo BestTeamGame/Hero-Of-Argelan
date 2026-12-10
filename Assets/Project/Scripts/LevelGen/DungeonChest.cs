@@ -1,33 +1,54 @@
 using UnityEngine;
+using Project.Scripts.Inventory;
+using Project.Scripts.Inventory.Items;
 using UnityEngine.Events;
 
-/// Сундук. Ничего не знает ни об игроке, ни о генераторе уровня, сам ничего не отслеживает.
-/// Открывается вызовом Open() из любого скрипта.
 public class DungeonChest : MonoBehaviour
 {
-    [Tooltip("Спрайт открытого сундука. Пусто = спрайт не меняется.")]
-    public Sprite openSprite;
+    [Header("Внешний вид")]
+    [SerializeField, Tooltip("Спрайт открытого сундука.")]
+    private Sprite openSprite;
 
-    [Tooltip("Что выпадает при открытии (префабы). Необязательно.")]
-    public GameObject[] loot;
+    [Header("Добыча")]
+    [SerializeField] private ItemLootPool lootPool;
+    [SerializeField] private WorldItemPickup worldItemPrefab;
+    [SerializeField, Min(1)] private int minLootCount = 1;
+    [SerializeField, Min(1)] private int maxLootCount = 1;
+    [SerializeField] private Vector2 lootKick = new(1.5f, 3f);
 
-    [Tooltip("Куда подбрасывать выпавший предмет, если у него есть Rigidbody2D")]
-    public Vector2 lootKick = new Vector2(2f, 5f);
-
-    [Tooltip("Вызывается один раз при открытии")]
-    public UnityEvent onOpened;
+    [Header("События")]
+    [SerializeField] private UnityEvent onOpened;
 
     public bool IsOpen { get; private set; }
 
-    SpriteRenderer sr;
+    private SpriteRenderer sr;
 
-    void Awake()
+    private void Awake()
     {
         sr = GetComponentInChildren<SpriteRenderer>();
         if (onOpened == null) onOpened = new UnityEvent();
     }
 
-    /// Открывает сундук, возвращает true, если он открылся сейчас.
+    public void ConfigureLoot(
+        ItemLootPool pool,
+        WorldItemPickup pickupPrefab,
+        int lootCountMin,
+        int lootCountMax,
+        Vector2 kick,
+        Sprite defaultOpenSprite)
+    {
+        if (!lootPool)
+            lootPool = pool;
+        if (!worldItemPrefab)
+            worldItemPrefab = pickupPrefab;
+
+        minLootCount = Mathf.Max(1, lootCountMin);
+        maxLootCount = Mathf.Max(minLootCount, lootCountMax);
+        lootKick = kick;
+        if (!openSprite)
+            openSprite = defaultOpenSprite;
+    }
+
     public bool Open()
     {
         if (IsOpen) return false;
@@ -35,18 +56,47 @@ public class DungeonChest : MonoBehaviour
 
         if (sr != null && openSprite != null) sr.sprite = openSprite;
 
-        if (loot != null && loot.Length > 0)
-        {
-            GameObject prefab = loot[Random.Range(0, loot.Length)];
-            if (prefab != null)
-            {
-                GameObject item = Instantiate(prefab, transform.position + Vector3.up * 0.8f, Quaternion.identity);
-                Rigidbody2D rb = item.GetComponent<Rigidbody2D>();
-                if (rb != null) rb.linearVelocity = new Vector2(Random.Range(-lootKick.x, lootKick.x), lootKick.y);
-            }
-        }
+        DropLoot();
 
         if (onOpened != null) onOpened.Invoke();
         return true;
+    }
+
+    private void DropLoot()
+    {
+        if (!lootPool || !worldItemPrefab)
+        {
+            Debug.LogWarning("Для сундука не назначен пул лута или префаб WorldItemPickup.", this);
+            return;
+        }
+
+        int count = Random.Range(minLootCount, maxLootCount + 1);
+        for (int i = 0; i < count; i++)
+        {
+            ItemData itemData = lootPool.GetRandomItem();
+            if (!itemData)
+            {
+                Debug.LogWarning("В пуле лута сундука нет назначенных предметов.", lootPool);
+                break;
+            }
+
+            Vector3 spawnPosition = transform.position + Vector3.up * 0.8f;
+            spawnPosition.x += Random.Range(-0.2f, 0.2f);
+
+            WorldItemPickup pickup = Instantiate(
+                worldItemPrefab,
+                spawnPosition,
+                Quaternion.identity);
+            pickup.Initialize(itemData);
+
+            Rigidbody2D body = pickup.GetComponent<Rigidbody2D>();
+            if (body)
+            {
+                Vector2 impulse = new Vector2(
+                    Random.Range(-Mathf.Abs(lootKick.x), Mathf.Abs(lootKick.x)),
+                    Mathf.Abs(lootKick.y));
+                body.AddForce(impulse, ForceMode2D.Impulse);
+            }
+        }
     }
 }

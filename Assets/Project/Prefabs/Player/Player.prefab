@@ -373,6 +373,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.PlayerScripts.PlayerMovement
   baseMoveSpeed: 5
   jumpForce: 12
+  jumpReleaseMultiplier: 0.45
   groundCheck: {fileID: 3371303861596564760}
   groundCheckRadius: 0.15
   groundLayer:
@@ -488,3 +489,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b33e284436a2494c9469d34ed3d80eab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.PlayerScripts.PlayerInputController
+  worldItemPrefab: {fileID: 100000, guid: 4c36764da21841ff87dd8c3a4cd351eb, type: 3}
+  interactionRadius: 1.5

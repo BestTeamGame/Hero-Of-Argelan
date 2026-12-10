@@ -1,36 +1,51 @@
-
+using System;
 using UnityEngine;
 
-public class EnemyDrop : MonoBehaviour
+namespace Project.Scripts.Enemies
 {
-    [Header("Drop Settings")]
-    public GameObject dropPrefab;
-    public int dropAmount = 1;
-
-    [Header("Spawn Settings")]
-    public Vector2 dropOffset = new Vector2(0f, 0.5f);
-
-    private bool dropped;
-
-    private void OnDestroy()
+    [Serializable]
+    public class EnemyDropEntry
     {
-        if (dropped || dropPrefab == null)
-            return;
+        public GameObject dropPrefab;
+        [Min(0)] public int minAmount = 1;
+        [Min(0)] public int maxAmount = 1;
+    }
 
-        dropped = true;
+    public class EnemyDrop : MonoBehaviour
+    {
+        [Header("Настройки выпадения")]
+        [SerializeField] private EnemyDropEntry[] drops;
+        [SerializeField] private Vector2 dropOffset = new(0f, 0.5f);
 
-        for (int i = 0; i < dropAmount; i++)
+        private bool dropped;
+
+        private void OnDestroy()
         {
-            Vector2 randomOffset = new Vector2(
-                Random.Range(-0.5f, 0.5f),
-                Random.Range(0f, 0.5f)
-            );
+            if (dropped || !Application.isPlaying)
+                return;
 
-            Vector3 spawnPosition = transform.position
-                + (Vector3)dropOffset
-                + (Vector3)randomOffset;
+            dropped = true;
+            if (drops == null)
+                return;
 
-            Instantiate(dropPrefab, spawnPosition, Quaternion.identity);
+            foreach (EnemyDropEntry entry in drops)
+            {
+                if (entry == null || !entry.dropPrefab)
+                    continue;
+
+                int min = Mathf.Max(0, entry.minAmount);
+                int max = Mathf.Max(min, entry.maxAmount);
+                int amount = UnityEngine.Random.Range(min, max + 1);
+
+                for (int i = 0; i < amount; i++)
+                {
+                    Vector2 randomOffset = new(
+                        UnityEngine.Random.Range(-0.5f, 0.5f),
+                        UnityEngine.Random.Range(0f, 0.5f));
+                    Vector3 position = transform.position + (Vector3)dropOffset + (Vector3)randomOffset;
+                    Instantiate(entry.dropPrefab, position, Quaternion.identity);
+                }
+            }
         }
     }
 }

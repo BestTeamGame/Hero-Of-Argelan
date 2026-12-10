@@ -538,8 +538,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf9c5150710c0f24aadb56f0352ccb9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDrop
-  dropPrefab: {fileID: 0}
-  dropAmount: 1
+  drops:
+  - dropPrefab: {fileID: 8365646130456505441, guid: 8a8576fe43ebd1144a211bfcb85dd2a5, type: 3}
+    minAmount: 1
+    maxAmount: 2
+  - dropPrefab: {fileID: 3876575494254150275, guid: 558bfa9216a57aa4492867d12f44f05d, type: 3}
+    minAmount: 0
+    maxAmount: 3
   dropOffset: {x: 0, y: 0.5}
 --- !u!1 &6294965470222121298
 GameObject:
