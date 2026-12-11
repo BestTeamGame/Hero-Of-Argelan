@@ -100,7 +100,7 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && !DeathScreen.IsShown)
         {
             // Esc сначала закрывает вложенные окна, и только потом саму паузу
             if (confirmPanel.activeSelf)
