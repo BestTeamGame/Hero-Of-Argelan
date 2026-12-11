@@ -379,7 +379,7 @@ MonoBehaviour:
   maxHealth: 200
   healthBar: {fileID: 0}
   maxVerticalChaseDistance: 1.5
-  moveSpeed: 2
+  moveSpeed: 3
   detectionDistance: 11
   attackDistance: 2
   groundCheck: {fileID: 8285087689374525151}

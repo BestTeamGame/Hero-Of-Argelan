@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc0fa54f30384b8ca9eaf9159a06561b, type: 3}
   m_Name: BasicSword
   m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Items.Weapons.Melee.TestMeleeWeaponData
-  itemName: "\u041E\u0431\u044B\u0447\u043D\u044B\u0439 \u043C\u0435\u0447"
+  itemName: "\u0421\u0442\u0430\u043B\u044C\u043D\u043E\u0439 \u043C\u0435\u0447"
   description: "\u0418\u043C\u0435\u0435\u0442 \u0441\u0440\u0435\u0434\u043D\u044E\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0430\u0442\u0430\u043A\u0438 \u0438 \u0443\u0440\u043E\u043D. \u041D\u0435 \u0438\u043C\u0435\u0435\u0442 \u043D\u0438\u043A\u0430\u043A\u0438\u0445 \u043D\u0435\u043E\u0431\u044B\u0447\u043D\u044B\u0445 \u044D\u0444\u0444\u0435\u043A\u0442\u043E\u0432."
   icon: {fileID: 21300000, guid: 69354997b7a75794299a8443288abbc0, type: 3}
   statModifiers: []

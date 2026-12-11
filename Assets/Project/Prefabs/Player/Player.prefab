@@ -379,6 +379,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  ladderClimbSpeed: 5
 --- !u!114 &-7435804314724031062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -489,5 +490,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b33e284436a2494c9469d34ed3d80eab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.PlayerScripts.PlayerInputController
-  worldItemPrefab: {fileID: 100000, guid: 4c36764da21841ff87dd8c3a4cd351eb, type: 3}
+  worldItemPrefab: {fileID: 11400000, guid: 4c36764da21841ff87dd8c3a4cd351eb, type: 3}
   interactionRadius: 1.5

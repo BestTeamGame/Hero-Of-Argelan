@@ -247,7 +247,7 @@ PrefabInstance:
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: weaponSlot2
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: f2de3e6d101738a488a87d1a03b4ce7b, type: 2}
     - target: {fileID: -1791087977853942458, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: keyItems.Array.size
       value: 0
@@ -267,6 +267,10 @@ PrefabInstance:
     - target: {fileID: 3128657516402884575, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 3284966986954769631, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
+      propertyPath: manaRegenerationPerSecond
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7512026019566908471, guid: dc87fa432a64a734f94c3a76574343c0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -566,15 +570,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6773741216495774470, guid: f06636dd69120834ea0c2698c451c959, type: 3}
       propertyPath: m_BackGroundColor.b
-      value: 0
+      value: 0.14509805
       objectReference: {fileID: 0}
     - target: {fileID: 6773741216495774470, guid: f06636dd69120834ea0c2698c451c959, type: 3}
       propertyPath: m_BackGroundColor.g
-      value: 0
+      value: 0.078431375
       objectReference: {fileID: 0}
     - target: {fileID: 6773741216495774470, guid: f06636dd69120834ea0c2698c451c959, type: 3}
       propertyPath: m_BackGroundColor.r
-      value: 0
+      value: 0.09411766
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
